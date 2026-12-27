@@ -1,0 +1,34 @@
+== base
+R Core Team (2026). _R: A Language and Environment for Statistical Computing_. R Foundation for Statistical Computing,
+Vienna, Austria. doi:10.32614/R.manuals <https://doi.org/10.32614/R.manuals>. <https://www.R-project.org/>.
+
+== data.table
+Barrett T, Dowle M, Srinivasan A, Gorecki J, Chirico M, Hocking T, Schwendinger B, Krylov I (2026). _data.table: Extension of
+`data.frame`_. doi:10.32614/CRAN.package.data.table <https://doi.org/10.32614/CRAN.package.data.table>. R package version
+1.18.6.1, <https://CRAN.R-project.org/package=data.table>.
+
+== fixest
+Bergé L, Butts K, McDermott G (2026). “Fast and user-friendly econometrics estimations: The R package fixest.” _arXiv
+preprint arXiv:2601.21749_. doi:10.48550/arXiv.2601.21749 <https://doi.org/10.48550/arXiv.2601.21749>.
+
+== sandwich
+Zeileis A, Köll S, Graham N (2020). “Various Versatile Variances: An Object-Oriented Implementation of Clustered Covariances
+in R.” _Journal of Statistical Software_, *95*(1), 1-36. doi:10.18637/jss.v095.i01 <https://doi.org/10.18637/jss.v095.i01>.
+
+Zeileis A (2004). “Econometric Computing with HC and HAC Covariance Matrix Estimators.” _Journal of Statistical Software_,
+*11*(10), 1-17. doi:10.18637/jss.v011.i10 <https://doi.org/10.18637/jss.v011.i10>.
+
+Zeileis A (2006). “Object-Oriented Computation of Sandwich Estimators.” _Journal of Statistical Software_, *16*(9), 1-16.
+doi:10.18637/jss.v016.i09 <https://doi.org/10.18637/jss.v016.i09>.
+
+== Python
+Python Software Foundation (2026). Python Language Reference, version 3.13. <https://www.python.org/>.
+
+== NumPy
+Harris CR, Millman KJ, van der Walt SJ, et al. (2020). Array programming with NumPy. Nature, 585(7825), 357–362. doi:10.1038/s41586-020-2649-2
+
+== pandas
+McKinney W (2010). Data Structures for Statistical Computing in Python. Proceedings of the 9th Python in Science Conference, 56–61. doi:10.25080/Majora-92bf1922-00a
+
+== Matplotlib
+Hunter JD (2007). Matplotlib: A 2D Graphics Environment. Computing in Science & Engineering, 9(3), 90–95. doi:10.1109/MCSE.2007.55
