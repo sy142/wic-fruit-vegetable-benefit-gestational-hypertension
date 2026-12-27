@@ -1,0 +1,16 @@
+Variable,Position; reporting flag,Categories used,"Unknown, %, participants: Preperiod","Unknown, %, participants: Late period","Unknown, %, nonparticipants: Preperiod","Unknown, %, nonparticipants: Late period"
+Year and month of birth,9–12; 13–14,Calendar month of birth,–,–,–,–
+Residence,104,Codes 1–3: US resident,–,–,–,–
+Plurality,454,Code 1: singleton,–,–,–,–
+Payment for the delivery,436; 438,Payment recode 1: Medicaid,–,–,–,–
+WIC receipt,251; 252,Y or N: received WIC food for herself during this pregnancy,–,–,–,–
+Gestational hypertension,316; 322,Y or N; includes preeclampsia,0.06,0.12,0.11,0.18
+Chronic (prepregnancy) hypertension,315; 321,Y or N,0.06,0.12,0.11,0.18
+Gestational diabetes,314; 320,Y; other codes counted as not recorded,0.06,0.12,0.11,0.18
+Age,79,"<25, 25–34, ≥35 years",0.00,0.00,0.00,0.00
+Live-birth order,179,First; second or later,0.21,0.19,0.27,0.28
+Prepregnancy BMI,"287; 282, 295","<25, 25–<30, ≥30 kg/m²",2.30,2.52,2.66,2.85
+Race and ethnicity,117; 116,Standardization: non-Hispanic White; non-Hispanic Black; Hispanic; all other or unknown. Description of nonparticipants: seven race and Hispanic-origin groups and unknown,0.58,0.59,0.76,0.82
+Education,124; 126,No high school diploma; high school diploma or GED; some college or more; unknown,1.16,1.87,1.36,1.84
+Start of prenatal care,224–225; 226,Months 1–3; months 4–6; month 7 or later; none,2.51,1.99,2.96,2.34
+Sex of the infant,475,M: male,–,–,–,–

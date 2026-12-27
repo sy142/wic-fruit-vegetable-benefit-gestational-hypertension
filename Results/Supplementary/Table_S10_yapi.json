@@ -1,0 +1,14 @@
+{
+  "csv": "Results/Supplementary/Table_S10.csv",
+  "sayfa": "Table S10",
+  "baslik": "Software used in the analysis.",
+  "ust_baslik": [],
+  "alt_baslik": ["Software", "Version", "Use"],
+  "genislikler": [3140, 2093, 5233],
+  "hiza": ["left", "center", "left"],
+  "satir_turleri": ["veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri"],
+  "girintiler": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "dipnotlar": [],
+  "yatay": false,
+  "yazi_boyutu": 18
+}

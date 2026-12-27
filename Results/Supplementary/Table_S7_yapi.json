@@ -1,0 +1,27 @@
+{
+  "csv": "Results/Supplementary/Table_S7.csv",
+  "sayfa": "Table S7",
+  "baslik": "Within-state gap in recorded gestational hypertension by state, and the change between periods when each state is left out.",
+  "ust_baslik": [
+    {
+      "metin": "",
+      "span": 2
+    },
+    {
+      "metin": "Mean annual gap per 1000 births",
+      "span": 3
+    },
+    {
+      "metin": "",
+      "span": 1
+    }
+  ],
+  "alt_baslik": ["State", "Births", "2016–2020", "2023–2024", "Change", "Estimate without this state"],
+  "genislikler": [2724, 1674, 1465, 1465, 1255, 1883],
+  "hiza": ["left", "center", "center", "center", "center", "center"],
+  "satir_turleri": ["veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri"],
+  "girintiler": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "dipnotlar": ["WIC, Special Supplemental Nutrition Program for Women, Infants, and Children. Values are crude rates per 1000 Medicaid-financed singleton births with known WIC receipt and gestational hypertension. The gap is participants minus nonparticipants. Births are totals for 2016–2024. The last column is the weighted mean change in the other states, which is −4.02 with all states and ranges from −4.47 to −3.09. The gap moved in the negative direction in 37 states with 79.9% of births. The 50 states and the District of Columbia are shown."],
+  "yatay": false,
+  "yazi_boyutu": 16
+}
