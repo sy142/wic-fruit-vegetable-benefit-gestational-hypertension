@@ -1,7 +1,17 @@
 ETIKET <- jsonlite::fromJSON(YOL$etiketler, simplifyVector = TRUE)
 SAYFA <- 10466L
+ANA_TABLO <- c("characteristics", "series", "results", "coefficients", "steps", "paneltests", "panels", "groups", "breaks", "precedence", "nonparticipants")
+EK_TABLO <- c("flow", "benefit", "variables", "totals", "weights", "annual", "states", "sensitivity", "diagnostics", "software")
+if (!E_HAZIR) {
+  ANA_TABLO <- setdiff(ANA_TABLO, c("paneltests", "panels"))
+  EK_TABLO <- setdiff(EK_TABLO, "states")
+}
+numarala <- function(anahtar, kok) as.list(setNames(paste0(kok, seq_along(anahtar)), anahtar))
+TABLO_NO <- c(numarala(ANA_TABLO, "Table "), numarala(EK_TABLO, "Table S"))
+stopifnot(!anyDuplicated(names(TABLO_NO)))
 TABLOLAR <- list()
-WIC_ACIK <- "WIC, Special Supplemental Nutrition Program for Women, Infants, and Children. "
+WIC_AD <- "WIC, Special Supplemental Nutrition Program for Women, Infants, and Children"
+WIC_ACIK <- paste0(WIC_AD, ". ")
 
 duz_baslik <- function(alt, ust) {
   alt <- gsub("\n", " ", alt)
@@ -10,8 +20,11 @@ duz_baslik <- function(alt, ust) {
   make.unique(ifelse(grup == "" | alt == "", alt, paste0(grup, ": ", alt)))
 }
 
-tablo_yaz <- function(sayfa, d, baslik, alt_baslik, genislik, hiza = NULL, ust_baslik = list(), tur = NULL, girinti = NULL,
-                      dipnot = character(), klasor = YOL$supplementary, yatay = FALSE, boyut = 18L) {
+tablo_yaz <- function(kod, d, baslik, alt_baslik, genislik, hiza = NULL, ust_baslik = list(), tur = NULL, girinti = NULL,
+                      dipnot = character(), yatay = FALSE, boyut = 18L) {
+  sayfa <- TABLO_NO[[kod]]
+  if (is.null(sayfa)) stop("Listede olmayan tablo: ", kod)
+  klasor <- if (kod %in% ANA_TABLO) YOL$tables else YOL$supplementary
   d <- as.data.table(d)
   d[, names(d) := lapply(.SD, function(x) fifelse(is.na(x), "", as.character(x)))]
   if (length(alt_baslik) != ncol(d)) stop("Başlık sayısı tutmuyor: ", sayfa)
@@ -29,7 +42,7 @@ tablo_yaz <- function(sayfa, d, baslik, alt_baslik, genislik, hiza = NULL, ust_b
   yapi <- list(csv = yol, sayfa = sayfa, baslik = baslik, ust_baslik = ust_baslik, alt_baslik = I(gsub("\n", " ", alt_baslik)), genislikler = I(as.integer(g)),
                hiza = I(hiza), satir_turleri = I(tur), girintiler = I(as.integer(girinti)), dipnotlar = I(dipnot), yatay = yatay, yazi_boyutu = boyut)
   jsonlite::write_json(yapi, file.path(klasor, paste0(ad, "_yapi.json")), auto_unbox = TRUE, pretty = TRUE)
-  TABLOLAR[[sayfa]] <<- list(d = cikti, baslik = baslik, dipnot = dipnot)
+  TABLOLAR[[kod]] <<- list(sayfa = sayfa, d = cikti, baslik = baslik, dipnot = dipnot)
   invisible(yol)
 }
 
@@ -87,19 +100,17 @@ t1 <- rbindlist(lapply(satirlar, function(s) as.data.table(as.list(c(s[[1]], s[[
 bilinmeyen_t1 <- marjin2[base == "medicaid" & wic < 2 & donem != "transition" & variable %in% names(bil_t1), list(n = sum(n)), by = list(variable, category, wic, donem)]
 bilinmeyen_t1[, bil := mapply(function(v, k) k %in% bil_t1[[v]], variable, category)]
 bilinmeyen_pay_t1 <- bilinmeyen_t1[, list(p = 100 * sum(n[!bil]) / sum(n)), by = list(variable, wic, donem)]
-EK_BILINMEYEN <- "Table S3"
-tablo_yaz("Table 1", t1, "Characteristics of WIC participants and nonparticipants among Medicaid-financed singleton births, by period.",
+tablo_yaz("characteristics", t1, "Characteristics of WIC participants and nonparticipants among Medicaid-financed singleton births, by period.",
           c("Characteristic", "Participants", "Nonparticipants", "Participants", "Nonparticipants"), c(40, 15, 15, 15, 15),
           ust_baslik = list(list(metin = "", span = 1), list(metin = ETIKET$periods$pre, span = 2), list(metin = ETIKET$periods$late, span = 2)),
           girinti = vapply(satirlar, function(s) s[[3]], 0L),
           dipnot = c(paste0("BMI, body mass index; GED, General Educational Development; ", YOK_ACIK, WIC_ACIK,
                             "Births are all those with known WIC receipt. Percentages are among births with known information, which was missing for ", sayi_yaz(min(bilinmeyen_pay_t1[p > 0, p]), 1L), YARIM_CIZGI,
-                            sayi_yaz(max(bilinmeyen_pay_t1$p), 1L), "% of births by group and period for the characteristics with unknown values (", EK_BILINMEYEN, "). ",
+                            sayi_yaz(max(bilinmeyen_pay_t1$p), 1L), "% of births by group and period for the characteristics with unknown values (", TABLO_NO$variables, "). ",
                             "Other: non-Hispanic American Indian or Alaska Native, Asian, Native Hawaiian or Other Pacific Islander, or more than one race. ",
                             "The crude rate is pooled over the months of the period, among births with known gestational hypertension. The standardized rate is the mean of the monthly rates with the 2016", YARIM_CIZGI,
                             "2019 distribution of age, live-birth order, and BMI, among the ", say_n(hucre[t %in% model_ay, sum(n)]), " births with these also known, which enter the primary model. ",
-                            "Recorded gestational hypertension includes preeclampsia. The benefit is the national monthly amount for pregnant participants.")),
-          klasor = YOL$tables)
+                            "Recorded gestational hypertension includes preeclampsia. The benefit is the national monthly amount for pregnant participants.")))
 
 KATSAYI_BASLIK <- c("B", "SE", "t", "95% CI", "p")
 SERI_BASLIK <- c("Series", "Preperiod mean", "Late-period mean", KATSAYI_BASLIK)
@@ -159,8 +170,8 @@ t2_not <- c(paste0("CI, confidence interval; SE, standard error; ", WIC_ACIK, "W
             if (V1_VAR) paste0("In the last block the late period is the 12 months of 2025, and April 2021", YARIM_CIZGI, "December 2024 is not in the model. The ", length(v1_eyalet), " states, with ", sayi_yaz(V1_yuzde, 1L), "% of births, are those ", V1_EYALET_TANIMI,
                                ". In these states the primary model for 2016", YARIM_CIZGI, "2024 gives ", ga_not(V1_ayni), " for the late period and ", ga_not(V1_ayni_son),
                                " for December 2024. Without the slope, 2025 is compared with the level of March 2020", YARIM_CIZGI, "March 2021, and without the slope and that level, with the whole preperiod."))
-tablo_yaz("Table 2", satir_tablo(t2l), paste0("Deviation of recorded gestational hypertension from the prior trend among WIC participants and nonparticipants, ", NUFUS, if (V1_VAR) "2025." else "2024."),
-          SERI_BASLIK, SERI_GENISLIK, tur = satir_tur(t2l), girinti = satir_girinti(t2l), dipnot = t2_not, klasor = YOL$tables, boyut = 16L)
+tablo_yaz("results", satir_tablo(t2l), paste0("Deviation of recorded gestational hypertension from the prior trend among WIC participants and nonparticipants, ", NUFUS, if (V1_VAR) "2025." else "2024."),
+          SERI_BASLIK, SERI_GENISLIK, tur = satir_tur(t2l), girinti = satir_girinti(t2l), dipnot = t2_not, boyut = 16L)
 
 dogum_ay <- function(pay) hucre[t %in% model_ay, sum(get(pay))]
 t3_blok <- function(ad, dogum, s, evet, hayir, fark, sonuc = FALSE) c(list(seri_blok(ad, dogum, sonuc = sonuc)), seri_uclu(evet, hayir, fark, donem_duzeyi(s)))
@@ -177,7 +188,7 @@ t3l <- c(
   t3_blok("No obesity", hucre[bmi3 < 2 & t %in% model_ay, sum(n)], obez_degil, S2_gruplar$degil$evet, S2_gruplar$degil$hayir, S2_degil),
   list(seri_satir("Obesity minus no obesity (H2)", S2_fark, S2_fark_duzey)))
 stopifnot(vapply(c(list(M1_ilk, M1_sonraki, M1_fark, S2_obez, S2_degil, S2_fark), lapply(S1, `[[`, "m")), function(m) m$sd == P0$sd, TRUE))
-tablo_yaz("Table 3", satir_tablo(t3l), "Deviation of the gap in recorded gestational hypertension between WIC participants and nonparticipants from the prior trend, by live-birth order and health before pregnancy, and the same deviation for other outcomes, Medicaid-financed singleton births, United States, 2016–2024.",
+tablo_yaz("groups", satir_tablo(t3l), "Deviation of the gap in recorded gestational hypertension between WIC participants and nonparticipants from the prior trend, by live-birth order and health before pregnancy, and the same deviation for other outcomes, Medicaid-financed singleton births, United States, 2016–2024.",
           SERI_BASLIK, SERI_GENISLIK, tur = satir_tur(t3l), girinti = satir_girinti(t3l),
           dipnot = c(paste0("CI, confidence interval; SE, standard error; ", WIC_ACIK, "Means and B are per 1000 births. The gap is participants minus nonparticipants, the preperiod is January 2016", YARIM_CIZGI, "March 2021, and the late period is August 2022", YARIM_CIZGI,
                             "December 2024. Each block applies the primary model to the named group or outcome, and B is the mean deviation from the prior trend over the late period. SEs are Newey", YARIM_CIZGI, "West with 6 lags, and the t statistic has ", P0$sd, " degrees of freedom. ",
@@ -189,15 +200,7 @@ tablo_yaz("Table 3", satir_tablo(t3l), "Deviation of the gap in recorded gestati
                      paste0("Because chronic hypertension precedes pregnancy, it is not expected to change with the benefit, and a deviation there points to the composition or the recording of the two groups. ",
                             "The gap in chronic hypertension rose during the preperiod by ", sayi_yaz(S1_kronik$katsayi[["egim"]], 3L), " per 1000 births a month, so its deviation depends on the extended trend. Without the slope term it is ",
                             ga_not(S1_kronik_egimsiz), ", and the difference between the two period means is ", sayi_yaz(kronik[t %in% GEC, mean(fark)] - kronik[t %in% ON, mean(fark)], 1L), ".")),
-          klasor = YOL$tables, boyut = 16L)
-
-ek <- list()
-ek_no <- 0L
-ek_tablo <- function(kod, ...) {
-  ek_no <<- ek_no + 1L
-  ek[[kod]] <<- paste0("Table S", ek_no)
-  tablo_yaz(paste0("Table S", ek_no), ...)
-}
+          boyut = 16L)
 
 af <- akis[, lapply(.SD, sum), .SDcols = c("n", "resident", "rsingle", "medicaid", "known", "full", "full_gh")]
 af[, wicb := akis[, sum(wic_y + wic_n)]]
@@ -214,7 +217,7 @@ s1 <- data.table(
   n = say_n(c(af$n, af$resident, af$rsingle, af$medicaid, af$wicb, af$known, af$full, hucre[t %in% model_ay, sum(n)])),
   c = c(YOK, say_n(c(af$n - af$resident, af$resident - af$rsingle, af$rsingle - af$medicaid, af$medicaid - af$wicb, af$wicb - af$known, af$known - af$full,
                     af$full - hucre[t %in% model_ay, sum(n)]))))
-ek_tablo("flow", s1, "Selection of births, 2016–2024.", c("Step", "Births", "Excluded at this step"), c(50, 25, 25),
+tablo_yaz("flow", s1, "Selection of births, 2016–2024.", c("Step", "Births", "Excluded at this step"), c(50, 25, 25),
          dipnot = c(paste0("BMI, body mass index; ", YOK_ACIK, WIC_ACIK, "Recorded gestational hypertension was present in ", say_n(af$full_gh), " of the ", say_n(af$full),
                            " complete records and in ", say_n(hucre[t %in% model_ay, sum(gh)]), " of the births in the primary model. The last step leaves out the transition period (April 2021", YARIM_CIZGI, "July 2022).")))
 
@@ -224,7 +227,7 @@ s2 <- data.table(
   p = c("Preperiod", "Transition", "Transition", "Transition until July 2022; late period from August 2022", "Late period", "Late period", "2025 model"),
   k = c("USDA Economic Information Bulletin 267", "Public Law 117-2, Section 1105", "USDA Economic Information Bulletin 237", "USDA Economic Information Bulletin 255",
         "USDA Economic Information Bulletin 274", "USDA Economic Information Bulletins 291 and 304; 89 FR 28488 (April 18, 2024)", "USDA Economic Information Bulletin 304"))
-ek_tablo("benefit", s2, "Monthly fruit and vegetable benefit for pregnant WIC participants.", c("Months", "Amount, $", "Period in the model", "Source"), c(25, 18, 25, 32),
+tablo_yaz("benefit", s2, "Monthly fruit and vegetable benefit for pregnant WIC participants.", c("Months", "Amount, $", "Period in the model", "Source"), c(25, 18, 25, 32),
          hiza = c("left", "center", "left", "left"),
          dipnot = paste0("USDA, United States Department of Agriculture; ", WIC_ACIK, "The amount in June–September 2021 applied in most states. The amounts from October 2022 follow the annual adjustment for inflation and are shown until September 2025, the end of the 2025 fiscal year. The amount does not enter the model."))
 
@@ -246,13 +249,11 @@ for (v in names(BIL_S3)) {
   for (i in 1:4) say(paste0("P0.unknown.", v, ".", SUTUN_AD[i]), oran[i], 2L)
   set(s3, i = BIL_S3[[v]][1L], j = paste0("u", 1:4), value = as.list(sayi_yaz(oran[c(1L, 3L, 2L, 4L)], 2L)))
 }
-ek_tablo("variables", s3, "Variables, their positions in the public-use natality files, and births with unknown values.",
+tablo_yaz("variables", s3, "Variables, their positions in the public-use natality files, and births with unknown values.",
          c("Variable", "Position; reporting flag", "Categories used", "Preperiod", "Late period", "Preperiod", "Late period"), c(18, 14, 31, 9, 9.5, 9, 9.5), hiza = c("left", "left", "left", rep("center", 4L)),
          ust_baslik = list(list(metin = "", span = 3), list(metin = "Unknown, %, participants", span = 2), list(metin = "Unknown, %, nonparticipants", span = 2)), boyut = 16L,
          dipnot = paste0("BMI, body mass index; GED, General Educational Development; ", YOK_ACIK, WIC_ACIK, "Positions are the same in all annual files, 2016–2024. A value is used only if its reporting flag shows that the item was reported. ",
                          "Percentages are among Medicaid-financed singleton births with known WIC receipt. The preperiod is January 2016", YARIM_CIZGI, "March 2021 and the late period is August 2022", YARIM_CIZGI, "December 2024. Eclampsia is a separate item (position 317) and is not used."))
-
-stopifnot(ek$variables == EK_BILINMEYEN)
 
 wt <- fread(file.path(YOL$denetim_pilot, "wic_wonder_totals.csv"))[year <= 2024]
 kf <- akis[, list(resident = sum(resident), med_resident = sum(med_resident), med_unknown = sum(med_unknown), rsingle = sum(rsingle), medicaid = sum(medicaid), pay_na = sum(pay_na)), keyby = yil]
@@ -263,7 +264,7 @@ for (k in names(kf)[-1]) for (i in seq_len(nrow(kf))) {
                                   medicaid = "singleton_medicaid", pay_na = "singleton_payment_unknown")[[k]], ".", kf$yil[i]), kf[[k]][i], 0L)
 }
 s4 <- kf[, list(as.character(yil), say_n(resident), say_n(med_resident), say_n(med_unknown), say_n(rsingle), say_n(medicaid), say_n(pay_na))]
-ek_tablo("totals", s4, "Annual totals from the public-use natality files compared with CDC WONDER.", c("Year", "All", "Medicaid", "Payment unknown", "All", "Medicaid", "Payment unknown"), c(10, 15, 15, 15, 15, 15, 15),
+tablo_yaz("totals", s4, "Annual totals from the public-use natality files compared with CDC WONDER.", c("Year", "All", "Medicaid", "Payment unknown", "All", "Medicaid", "Payment unknown"), c(10, 15, 15, 15, 15, 15, 15),
          ust_baslik = list(list(metin = "", span = 1), list(metin = "Births to US residents", span = 3), list(metin = "Singleton births", span = 3)),
          dipnot = "CDC WONDER, Centers for Disease Control and Prevention Wide-ranging Online Data for Epidemiologic Research. Medicaid and unknown payment follow the common payment recode. All 54 totals are identical in the two sources.")
 
@@ -275,7 +276,7 @@ for (i in seq_len(nrow(s5))) {
   say(paste0(kok, ".weight"), s5$a[i], 4L)
 }
 s5 <- s5[, list(kr$age$levels[age3 + 1L], kr$order$levels[par2 + 1L], kr$bmi$levels[bmi3 + 1L], say_n(n), sayi_yaz(a, 4L))]
-ek_tablo("weights", s5, "Fixed weights of the 18 strata.", c("Age, years", "Live-birth order", "Prepregnancy BMI, kg/m²", "Births, 2016–2019", "Weight"), c(18, 20, 24, 20, 18),
+tablo_yaz("weights", s5, "Fixed weights of the 18 strata.", c("Age, years", "Live-birth order", "Prepregnancy BMI, kg/m²", "Births, 2016–2019", "Weight"), c(18, 20, 24, 20, 18),
          dipnot = paste0("BMI, body mass index. The weights are the combined distribution of participants and nonparticipants in 2016", YARIM_CIZGI, "2019 (", say_n(hucre[t < 48, sum(n)]), " births)."))
 
 y6 <- merge(yillik18_ay_ortalamasi, dcast(d1_yillik[adim %in% c("crude", "regression_race_education")], yil ~ adim, value.var = "fark"), by = "yil")
@@ -285,7 +286,7 @@ for (i in seq_len(nrow(y6))) {
   say(paste0("P0.annual.births.nonparticipants.", y6$yil[i]), y6$nn[i], 0L)
 }
 s6 <- y6[, list(as.character(yil), say_n(ny), say_n(nn), sayi_yaz(evet, 1L), sayi_yaz(hayir, 1L), sayi_yaz(crude, 1L), sayi_yaz(fark, 1L), sayi_yaz(regression_race_education, 1L))]
-ek_tablo("annual", s6, "Annual recorded gestational hypertension per 1000 births and the gap between WIC participants and nonparticipants, Medicaid-financed singleton births.",
+tablo_yaz("annual", s6, "Annual recorded gestational hypertension per 1000 births and the gap between WIC participants and nonparticipants, Medicaid-financed singleton births.",
          c("Year", "Participants", "Nonparticipants", "Participants", "Nonparticipants", "Crude", "Standardized", "Race, ethnicity, and education added"), c(8, 13, 14, 12, 14, 9, 13, 17),
          ust_baslik = list(list(metin = "", span = 1), list(metin = "Births", span = 2), list(metin = "Standardized rate", span = 2), list(metin = "Gap", span = 3)),
          dipnot = paste0("BMI, body mass index; ", WIC_ACIK, "Births are annual totals with WIC receipt, gestational hypertension, age, live-birth order, and BMI known. ",
@@ -306,7 +307,7 @@ ek7 <- esas_katsayi[, list(terim_ad[terim], sayi_yaz(b, 3L), sayi_yaz(se, 3L), s
 s7not <- paste0("CI, confidence interval; SE, standard error. The outcome is the gap per 1000 births in ", P0$n, " months. The column B gives the coefficients. SEs are Newey", YARIM_CIZGI,
                 "West with 6 lags on the calendar scale, and the t statistic has ", P0$sd, " degrees of freedom. January is the reference month. Time is centered at February 2020 and, in the late period, at October 2023, so that the last coefficient is the mean deviation over the late period. ",
                 "The partial correlation between the late-period indicator and the gap, given the other terms, is ", sayi_yaz(P0$kismi_r), ".")
-ek_tablo("coefficients", ek7, "All coefficients of the primary model.", c("Term", KATSAYI_BASLIK), c(44, 10, 9, 9, 19, 9), dipnot = s7not)
+tablo_yaz("coefficients", ek7, "All coefficients of the primary model.", c("Term", KATSAYI_BASLIK), c(44, 10, 9, 9, 19, 9), boyut = 16L, dipnot = s7not)
 
 SINAMA_BASLIK <- c("Test", "Terms or lags", "Statistic", "p")
 SINAMA_GENISLIK <- c(32, 33, 28, 7)
@@ -315,7 +316,7 @@ sinama_bolum <- function(ad, h0 = NULL, n = length(SINAMA_BASLIK)) {
   blok_satir(paste0(ad, if (!is.null(h0)) paste0(" (null hypothes", if (length(h0) > 1L) "es" else "is", ": ", paste(h0, collapse = ", "), ")")), n)
 }
 sinama_tablo <- function(kod, l, baslik, dipnot, alt = SINAMA_BASLIK, genislik = SINAMA_GENISLIK) {
-  ek_tablo(kod, satir_tablo(l), baslik, alt, genislik, boyut = 16L, tur = satir_tur(l), girinti = satir_girinti(l), dipnot = dipnot)
+  tablo_yaz(kod, satir_tablo(l), baslik, alt, genislik, boyut = 16L, tur = satir_tur(l), girinti = satir_girinti(l), dipnot = dipnot)
 }
 gecikme_yaz <- function(q, ek = "") paste0(q, if (q == 1L) " lag" else " lags", ek)
 b_yaz <- function(m) paste0("B = ", sayi_yaz(m$B), " (SE ", sayi_yaz(m$SE), "), t(", m$sd, ") = ", sayi_yaz(m$B / m$SE))
@@ -370,18 +371,13 @@ ss <- c(ss, list(
   sinama_bolum("Stability of the prior trend, preperiod", DEGISIM_H0),
   sinama_satir("Largest F over all months searched", paste0("Level and slope, ", ay_adi(min(TS_on_aday)), YARIM_CIZGI, ay_adi(max(TS_on_aday))),
                paste0(f_yaz(TS_on$ist), ", ", ay_adi(TS_on$ay)), p_yaz(TS_on$p))))
-kural_al <- function(k, d) TS_kural[kume == k & kayma == d]
 sinama_tablo("series", ss, "Seasonality, stationarity, and stability of the monthly series.",
-             paste0("ADF, augmented Dickey", YARIM_CIZGI, "Fuller; B, mean deviation from the prior trend; BIC, Bayesian information criterion; KPSS, Kwiatkowski", YARIM_CIZGI, "Phillips", YARIM_CIZGI, "Schmidt", YARIM_CIZGI, "Shin; SD, standard deviation; SE, standard error; ", YOK_ACIK, WIC_ACIK,
+             paste0("ADF, augmented Dickey", YARIM_CIZGI, "Fuller; B, mean deviation from the prior trend; BIC, Bayesian information criterion; KPSS, Kwiatkowski", YARIM_CIZGI, "Phillips", YARIM_CIZGI, "Schmidt", YARIM_CIZGI, "Shin; SE, standard error; ", WIC_AD, "; ", YOK, ", not applicable. ",
                     "Values are per 1000 births, and the gap is participants minus nonparticipants. ",
-                    "The tests of the month terms and the two estimates (B) use Newey", YARIM_CIZGI, "West SEs with 6 lags. The p values of the joint tests are simulated because a joint test of 11 terms gives small p values too often in a series of this length. ",
+                    "The joint tests of the month terms and the two estimates of B use Newey", YARIM_CIZGI, "West SEs with 6 lags. The p values of the joint tests are simulated, because such a test of 11 terms rejects too often in a series of this length. ",
                     "The variation explained is the share of the variation left after the other terms, and the range is the difference between the highest and the lowest month. ",
-                    "ADF and KPSS are used together because their null hypotheses are opposite. A series with a unit root does not return to its trend after a shock, and a stationary series does. ",
-                    "The tests are applied to what is left of the gap after the terms named in the block. Published critical values do not cover these terms, so the p values are simulated with them, from random walks (series with a unit root) for ADF and Zivot", YARIM_CIZGI, "Andrews and from independent errors for KPSS. ",
-                    "Over 108 months the level and slope terms are included because an omitted change can be mistaken for a unit root, and the Zivot", YARIM_CIZGI, "Andrews test lets the data place one such change, in the month shown. ",
-                    "The tests do not exclude a slow drift. In simulated series with the residual SD of the primary model and a random walk whose SD after ", TS_KURAL_SURE, " months is ", sayi_yaz(kural_al("pre", "full")$ss), ", the size of the primary estimate, the two tests still gave the pattern of a stationary series (p < 0.05 for ADF and p ≥ 0.05 for KPSS) in ",
-                    sayi_yaz(kural_al("pre", "full")$duzey, 0L), "% of the series of 63 months and ", sayi_yaz(kural_al("all", "full")$duzey, 0L), "% of those of 108 months. ",
-                    "The search of the preperiod does not take the month as given, so its p value comes from a block bootstrap with 6-month blocks. March 2020 is not searched because the model already has a level from that month. ",
+                    "The p values of the ADF, KPSS, and Zivot", YARIM_CIZGI, "Andrews tests are simulated with the terms named in the block. ",
+                    "The p value of the last test comes from a block bootstrap with 6-month blocks, and March 2020 is not searched because the model already has a level from that month. ",
                     "Simulations and bootstraps have ", tekrar_yaz, " repetitions."))
 
 s8 <- rbindlist(lapply(names(d1_adim), function(ad) {
@@ -389,13 +385,12 @@ s8 <- rbindlist(lapply(names(d1_adim), function(ad) {
   as.data.table(as.list(c(ETIKET$steps[[ad]], sayi_yaz(x$evet$B), sayi_yaz(x$hayir$B), katsayi(x$m))))
 }))
 stopifnot(vapply(d1_adim, function(x) x$m$sd == P0$sd, TRUE))
-ek_tablo("steps", s8, "Deviation of the gap in recorded gestational hypertension from the prior trend at each step of the standardization.", c("Standardized for", "B", "B", KATSAYI_BASLIK),
+tablo_yaz("steps", s8, "Deviation of the gap in recorded gestational hypertension from the prior trend at each step of the standardization.", c("Standardized for", "B", "B", KATSAYI_BASLIK),
          c(34, 12.5, 12.5, 6.5, 6, 7, 14, 7.5), boyut = 16L,
          ust_baslik = list(list(metin = "", span = 1), list(metin = "WIC participants", span = 1), list(metin = "Nonparticipants", span = 1), list(metin = "Gap", span = 5)),
          dipnot = paste0("BMI, body mass index; CI, confidence interval; SE, standard error; ", WIC_ACIK, "B is the mean deviation from the prior trend per 1000 births. SEs are Newey", YARIM_CIZGI, "West with 6 lags, and the t statistic has ", P0$sd, " degrees of freedom. ",
                          "All rows use the same births and the same model form. In the regression rows, a logistic model for each month and group is averaged over the 2016",
-                         YARIM_CIZGI, "2019 distribution. Unknown values form a separate group for education (", yuzde(bilinmeyen_pay$egitim), "% of births) and are grouped with other for race and ethnicity (", yuzde(bilinmeyen_pay$koken), "%). ",
-                         "The CIs of the two groups are in the aggregated results deposited with the analysis code, under the keys that start with D1 and end in participants.ci95 or nonparticipants.ci95."))
+                         YARIM_CIZGI, "2019 distribution. Unknown values form a separate group for education (", yuzde(bilinmeyen_pay$egitim), "% of births) and are grouped with other for race and ethnicity (", yuzde(bilinmeyen_pay$koken), "%)."))
 
 if (E_HAZIR) {
   cd_satir <- function(ad, x, zaman) sinama_satir(ad, paste0(x$N, " states, ", x$T, " ", zaman), paste0("CD = ", sayi_yaz(x$ist)), p_yaz(x$p))
@@ -418,11 +413,8 @@ if (E_HAZIR) {
     sinama_bolum("Unit root in the monthly within-state gaps, preperiod", "unit root in every state")),
     unname(lapply(PN_cips, function(x) sinama_satir("CIPS", gecikme_yaz(x$q), sayi_yaz(x$ist), cips_p(x$p)))))
   sinama_tablo("paneltests", sp0, "Dependence between states and panel unit root test.",
-               paste0("CD, cross-sectional dependence test; CI, confidence interval; CIPS, cross-sectionally augmented panel unit root test; SE, standard error; ", WIC_ACIK, "B is the change per 1000 births from 2016", YARIM_CIZGI, "2020 to 2023", YARIM_CIZGI, "2024. Its 95% CI is ",
-                      aralik_yaz(PN_yil_tek$alt, PN_yil_tek$ust), " with each year as one observation and ", aralik_yaz(PN_iki_yon$alt, PN_iki_yon$ust), " with clustering by state and year. ",
-                      "The CD test is used because clustering by state does not cover a shock that reaches all states in the same year. ",
-                      "No unit root test is given for the annual panel because nine years are too few for the CIPS test and clustering by state allows any correlation over time within a state. Driscoll", YARIM_CIZGI, "Kraay SEs are not used because they also need a longer panel. ",
-                      "The CIPS test allows for a common factor, that is, a shock shared by all states. A unit root means no return to the trend after a shock. The test includes the terms of the primary model for the preperiod, and its p values come from ",
+               paste0("CD, cross-sectional dependence test; CIPS, cross-sectionally augmented panel unit root test; SE, standard error; ", WIC_ACIK, "B is the change per 1000 births from 2016", YARIM_CIZGI, "2020 to 2023", YARIM_CIZGI, "2024. ",
+                      "The CIPS test allows for a common factor, that is, a shock shared by all states. It includes the terms of the primary model for the preperiod, and its p values come from ",
                       say_n(CIPS_TEKRAR), " simulations with the same terms and a common factor. ", trimws(EYALET_ACIK)))
   PANEL_BASLIK <- c("Panel", "States", "Births, %", "National crude estimate", KATSAYI_BASLIK, "p, wild cluster bootstrap", "Part from the distribution across states")
   panel_satir <- function(ad, m, yuzde, bolum, vahsi) {
@@ -439,18 +431,20 @@ if (E_HAZIR) {
   if (E_VAR[["W3_eyalet_yil_kronik"]]) sp <- c(sp, list(panel_satir("chronic", E1_kronik, E1_kronik_yuzde, E1_kronik_ay$degisim, E1_kronik_vahsi)))
   sp <- c(sp, list(panel_bolum("trend"), panel_satir("all", E1_egilim, E1_yuzde, E1_ay$egilimden, E1_egilim_vahsi)))
   if (E_VAR[["W3_eyalet_yil_kronik"]]) sp <- c(sp, list(panel_satir("chronic", E1_kronik_egilim, E1_kronik_yuzde, E1_kronik_ay$egilimden, E1_kronik_egilim_vahsi)))
-  ek_tablo("panels", satir_tablo(sp), "Change in the gap in recorded gestational hypertension between 2016–2020 and 2023–2024 and its deviation from the 2016–2020 trend, nationally and within states, with chronic hypertension as a second outcome.",
+  tablo_yaz("panels", satir_tablo(sp), "Change in the gap in recorded gestational hypertension between 2016–2020 and 2023–2024 and its deviation from the 2016–2020 trend, nationally and within states, with chronic hypertension as a second outcome.",
            PANEL_BASLIK, c(23, 6.5, 7, 9, 6.5, 5.5, 6.5, 14, 7.5, 9.5, 11.5), boyut = 16L,
            ust_baslik = list(list(metin = "", span = 4), list(metin = "Within-state estimate", span = 6), list(metin = "", span = 1)),
            tur = satir_tur(sp), girinti = satir_girinti(sp),
-           dipnot = paste0("BMI, body mass index; CI, confidence interval; SE, standard error; ", WIC_ACIK, "Values are per 1000 Medicaid-financed singleton births. The gap is participants minus nonparticipants, and all rates are crude. ", EYALET_ACIK,
-                           "Births are those in the included states as a percentage of all births with the same information known, 2016–2024. ",
-                           "The within-state estimate (B) uses fixed state weights, and the rest of the national estimate comes from the distribution of participants and nonparticipants across states. ",
+           dipnot = paste0("BMI, body mass index; CI, confidence interval; SE, standard error. Values are per 1000 Medicaid-financed singleton births. The gap is participants minus nonparticipants, and all rates are crude. ",
+                           sub("\\. $", "", EYALET_ACIK), ", without those that had a suppressed count in any year. ",
+                           "Births are those in the included states as a percentage of all births with the same information known, 2016", YARIM_CIZGI, "2024. ",
+                           "The within-state estimate (B) uses fixed state weights, and the rest of the national estimate comes from the distribution of the two groups across states. ",
                            "With the BMI distribution fixed, the national estimate has it fixed as well. The detailed payment item counts as reported in a year if it was missing for fewer than half of the singleton births. ",
                            "In the first block SEs are clustered by state. ",
-                           "In the second block the linear trend of the annual gap is extended separately in each state, and nationally for the national estimate. The estimate is the weighted mean of the state values, and its SE comes from their variation between states. The t statistic has degrees of freedom equal to the number of states minus 1. States with a suppressed count in any year are not included."))
+                           "In the second block the linear trend of the annual gap is extended in each state, the estimate is the weighted mean of the state values, and its SE comes from their variation between states. ",
+                           "The t statistic has degrees of freedom equal to the number of states minus 1."))
   s9 <- eyalet_degisim[order(degisim), list(eyalet, say_n(dogum), sayi_yaz(once, 1L), sayi_yaz(sonra, 1L), sayi_yaz(degisim, 1L), sayi_yaz(disarida))]
-  ek_tablo("states", s9, "Within-state gap in recorded gestational hypertension by state, and the change between periods when each state is left out.", c("State", "Births", "2016–2020", "2023–2024", "Change", "Estimate without this state"), c(26, 16, 14, 14, 12, 18), boyut = 16L,
+  tablo_yaz("states", s9, "Within-state gap in recorded gestational hypertension by state, and the change between periods when each state is left out.", c("State", "Births", "2016–2020", "2023–2024", "Change", "Estimate without this state"), c(26, 16, 14, 14, 12, 18), boyut = 16L,
            ust_baslik = list(list(metin = "", span = 2), list(metin = "Mean annual gap per 1000 births", span = 3), list(metin = "", span = 1)),
            dipnot = paste0(WIC_ACIK, "Values are crude rates per 1000 Medicaid-financed singleton births with known WIC receipt and gestational hypertension. The gap is participants minus nonparticipants. Births are totals for 2016–2024. ",
                            "The last column is the weighted mean change in the other states, which is ", sayi_yaz(E1$B), " with all states and ranges from ", aralik_yaz(min(eyalet_degisim$disarida), max(eyalet_degisim$disarida)), ". ",
@@ -481,7 +475,7 @@ for (g in names(ETIKET$sensitivity_groups)) {
   }
 }
 sd_diger <- duyarlilik[!(kod %in% c("R0.primary", names(DUYARLILIK_DEGISEN))), range(sd)]
-ek_tablo("sensitivity", satir_tablo(s10l), "Sensitivity of the deviation of the gap in recorded gestational hypertension from the prior trend.",
+tablo_yaz("sensitivity", satir_tablo(s10l), "Sensitivity of the deviation of the gap in recorded gestational hypertension from the prior trend.",
          DUYARLILIK_BASLIK, c(30, 9, 10, 8.5, 7.5, 6.5, 7, 14, 7.5), boyut = 16L,
          tur = satir_tur(s10l), girinti = satir_girinti(s10l),
          dipnot = paste0("CI, confidence interval; SE, standard error; ", YOK, ", the same as in the primary model. B is the mean deviation of the gap from the prior trend over the late period. SEs are Newey", YARIM_CIZGI, "West with 6 lags unless the row says otherwise. The t statistic has degrees of freedom equal to the months in the model minus its terms, ",
@@ -515,9 +509,10 @@ sb <- c(list(
   }))
 sinama_tablo("breaks", sb, "Month of the change when it is not taken from the policy.",
              paste0("BIC, Bayesian information criterion; ", YOK, ", not applicable. The series is the gap per 1000 births, participants minus nonparticipants. ",
-                    "The month of the policy change is known, so the first test takes it as given, with Newey", YARIM_CIZGI, "West standard errors and a p value simulated for the design of the model. The Chow test ignores autocorrelation and is shown for comparison. ",
-                    "The next blocks ask where the series alone would place the change. A search is used because the month is then unknown, with an intercept, a trend, and calendar months in the model. March 2020 is not searched where the model already has a level from that month. ",
-                    "The p values (", tekrar_yaz, " repetitions) and the intervals for the month (", say_n(BR_TARIH_TEKRAR), " repetitions) come from a circular block bootstrap with 6-month blocks. The interval runs from the 2.5th to the 97.5th percentile of the best-fitting months in the resampled series, and its ends can move by one month from one set of repetitions to another. ",
+                    "The first test uses Newey", YARIM_CIZGI, "West standard errors, and its p value is simulated for the design of the model. The Chow test ignores autocorrelation and is shown for comparison. ",
+                    "In the next two blocks the model has an intercept, a trend, and calendar months, and March 2020 is not searched where the model already has a level from that month. ",
+                    "Their p values (", tekrar_yaz, " repetitions) and the intervals for the month (", say_n(BR_TARIH_TEKRAR), " repetitions) come from a circular block bootstrap with 6-month blocks. ",
+                    "The interval runs from the 2.5th to the 97.5th percentile of the best-fitting months in the resampled series. ",
                     "In the last block all combinations of months were compared, with at least ", BR_PARCA, " months between changes. A lower BIC means a better fit for the number of terms."))
 
 ONCELIK_BASLIK <- c("Test", "Terms or lags", "Months", "Statistic", "p", "p, chi-square", paste0("p, Ljung", YARIM_CIZGI, "Box"))
@@ -546,11 +541,10 @@ sg <- c(sg, list(gc_bolum("Fourier term in place of the level and slope terms", 
 sinama_tablo("precedence", unname(sg), "Tests of precedence between participation and the gap.",
              paste0("ADF, augmented Dickey", YARIM_CIZGI, "Fuller; AIC, Akaike information criterion; BIC, Bayesian information criterion; KPSS, Kwiatkowski", YARIM_CIZGI, "Phillips", YARIM_CIZGI, "Schmidt", YARIM_CIZGI, "Shin; ", YOK_ACIK, WIC_ACIK,
                     "Exploratory analysis. Participation is the percentage with WIC among Medicaid-financed singleton births with known WIC receipt, by month. ",
-                    "The Toda", YARIM_CIZGI, "Yamamoto test is valid whether or not participation is stationary, that is, returns to its trend after a shock. It adds one lag to the lags tested and gives a Wald statistic, and it is used in the last three blocks. ",
-                    "The model includes the terms of the primary model and the level and slope of the transition period, so that the dated changes are not read as precedence. ",
+                    "The Toda", YARIM_CIZGI, "Yamamoto test adds one lag to the lags tested and gives a Wald statistic, and it is used in the last three blocks. ",
                     "The first p value is from a bootstrap of the residuals under the null hypothesis (", tekrar_yaz, " repetitions; simulated for ADF and KPSS) and the second from the chi-square distribution. ",
                     "The last p value is the Ljung", YARIM_CIZGI, "Box test with ", GC_LB, " lags for autocorrelation in the residuals of the equation tested. The lag used is the smallest that is not below the choice of BIC and leaves no autocorrelation at the 0.05 level in either equation. ",
-                    "In the last block one sine and one cosine wave replace the dated level and slope terms, to show whether the result depends on these dates. The frequency is the number of cycles over the 108 months, the best fitting of 1", YARIM_CIZGI, "3. ",
+                    "In the last block one sine and one cosine wave replace the dated level and slope terms, and the frequency is the number of cycles over the 108 months, the best fitting of 1", YARIM_CIZGI, "3. ",
                     "The test cannot see a change in the composition of the two groups that occurs in the same month as the change in the gap."),
              alt = ONCELIK_BASLIK, genislik = c(26, 23, 9, 10, 8, 12, 12))
 
@@ -572,7 +566,7 @@ if (E_HAZIR) {
     say(paste0("K1.state_share_nonwic.2024.", c("lowest", "median", "highest")[i]), sec$pay[i], metin = paste0(sec$eyalet[i], ", ", sayi_yaz(sec$pay[i], 1L)))
   }
 }
-ek_tablo("nonparticipants", rbindlist(lapply(k11, function(s) as.data.table(as.list(s[[1]])))), "Nonparticipants among Medicaid-financed singleton births with known WIC receipt.",
+tablo_yaz("nonparticipants", rbindlist(lapply(k11, function(s) as.data.table(as.list(s[[1]])))), "Nonparticipants among Medicaid-financed singleton births with known WIC receipt.",
          c("", "Births", "Nonparticipants, n", "Nonparticipants, %", "Distribution, %"), c(38, 13, 17, 17, 15), boyut = 16L,
          tur = vapply(k11, function(s) s[[3]], ""), girinti = vapply(k11, function(s) s[[2]], 0L),
          dipnot = paste0("BMI, body mass index; GED, General Educational Development; ", YOK_ACIK, WIC_ACIK, "The distribution is that of nonparticipants with known information within each characteristic. ",
@@ -584,10 +578,10 @@ for (i in seq_len(nrow(tani_acf))) say(sprintf("P0.residual_autocorrelation.lag%
 s12 <- tani_acf[gecikme <= 24, list(as.character(gecikme), as.character(cift), sayi_yaz(acf, 2L))]
 bg_satir <- rbindlist(lapply(TS_bg, function(x) list(paste("Up to", x$q), paste0("LM = ", sayi_yaz(x$ist)), paste0("p = ", p_yaz(x$p)))))
 s12 <- rbind(s12, list("Breusch–Godfrey test of no autocorrelation", "", ""), bg_satir, use.names = FALSE)
-ek_tablo("diagnostics", s12, "Residual autocorrelation of the primary model.", c("Lag, months", "Pairs of months", "Autocorrelation"), c(34, 33, 33),
+tablo_yaz("diagnostics", s12, "Residual autocorrelation of the primary model.", c("Lag, months", "Pairs of months", "Autocorrelation"), c(34, 33, 33),
          tur = c(rep("veri", nrow(s12) - nrow(bg_satir) - 1L), "bolum", rep("veri", nrow(bg_satir))), girinti = c(rep(0L, nrow(s12) - nrow(bg_satir)), rep(1L, nrow(bg_satir))),
          dipnot = paste0("Lags follow the calendar, so that pairs across the transition period are counted at their true distance. The design matrix has full rank (", P0$rank, "). The approximate 95% limits are ±", sayi_yaz(1.96 / sqrt(P0$n)), ". LM is the Lagrange multiplier statistic, and lags that reach across the transition period are set to zero in this test. ",
-                         "Because some autocorrelation remains, ", ek$sensitivity, " gives the interval of the primary estimate under three other treatments of it."))
+                         "Because some autocorrelation remains, ", TABLO_NO$sensitivity, " gives the interval of the primary estimate under three other treatments of it."))
 
 surum <- function(p) as.character(utils::packageVersion(p))
 py <- jsonlite::fromJSON(file.path(YOL$turetilmis, "hucre_uret_ozet.json"))
@@ -596,5 +590,7 @@ s13 <- data.table(a = c("R", "data.table (R)", "fixest (R)", "sandwich (R)", "Py
                   i = c("All models and tables", "Cell counts and rates", "Within-state panel", "Check of the covariance matrix", "Reading of the natality files and figures", "Cell counts", "Cell counts", "Figures",
                         "Decompression of the natality files"))
 if (!E_HAZIR) s13 <- s13[a != "fixest (R)"]
-ek_tablo("software", s13, "Software used in the analysis.", c("Software", "Version", "Use"), c(30, 20, 50), hiza = c("left", "center", "left"))
-log_yaz("Tablolar yazıldı: 3 ana, ", ek_no, " ek")
+tablo_yaz("software", s13, "Software used in the analysis.", c("Software", "Version", "Use"), c(30, 20, 50), hiza = c("left", "center", "left"))
+stopifnot(setequal(names(TABLOLAR), names(TABLO_NO)))
+TABLOLAR <- TABLOLAR[names(TABLO_NO)]
+log_yaz("Tablolar yazıldı: ", length(ANA_TABLO), " ana, ", length(EK_TABLO), " ek")

@@ -19,8 +19,8 @@ SAYILAR$liste <- SAYILAR$liste[!duplicated(names(SAYILAR$liste))]
 n_sayi <- sayilari_kaydet()
 
 sayfalar <- lapply(TABLOLAR, function(x) as.data.frame(x$d))
-names(sayfalar) <- names(TABLOLAR)
-icerik <- data.frame(Table = names(TABLOLAR), Title = vapply(TABLOLAR, function(x) x$baslik, ""), Notes = vapply(TABLOLAR, function(x) paste(x$dipnot, collapse = " "), ""))
+names(sayfalar) <- vapply(TABLOLAR, function(x) x$sayfa, "")
+icerik <- data.frame(Table = names(sayfalar), Title = vapply(TABLOLAR, function(x) x$baslik, ""), Notes = vapply(TABLOLAR, function(x) paste(x$dipnot, collapse = " "), ""))
 sayilar_sayfa <- data.frame(Key = names(SAYILAR$liste)[order(names(SAYILAR$liste))])
 sayilar_sayfa$Value <- vapply(SAYILAR$liste[sayilar_sayfa$Key], function(x) if (length(x$value) == 1L) as.numeric(x$value) else NA_real_, 0)
 sayilar_sayfa$Lower <- vapply(SAYILAR$liste[sayilar_sayfa$Key], function(x) if (length(x$value) == 2L) as.numeric(x$value[1L]) else NA_real_, 0)
@@ -40,9 +40,8 @@ atif_python <- c(
   "== Matplotlib",
   "Hunter JD (2007). Matplotlib: A 2D Graphics Environment. Computing in Science & Engineering, 9(3), 90–95. doi:10.1109/MCSE.2007.55")
 writeLines(c(atif, atif_python), file.path(YOL$results, "paket_atiflari.txt"))
-jsonlite::write_json(ek, file.path(YOL$denetim, "ek_tablo_numaralari.json"), auto_unbox = TRUE, pretty = TRUE)
-jsonlite::write_json(sekil, file.path(YOL$denetim, "ek_sekil_numaralari.json"), auto_unbox = TRUE, pretty = TRUE)
-jsonlite::write_json(ana_sekil, file.path(YOL$denetim, "ana_sekil_numaralari.json"), auto_unbox = TRUE, pretty = TRUE)
+numaralar <- list(ana_tablo = TABLO_NO[ANA_TABLO], ek_tablo = TABLO_NO[EK_TABLO], ana_sekil = SEKIL_NO[ANA_SEKIL], ek_sekil = SEKIL_NO[EK_SEKIL])
+for (k in names(numaralar)) jsonlite::write_json(numaralar[[k]], file.path(YOL$denetim, paste0(k, "_numaralari.json")), auto_unbox = TRUE, pretty = TRUE)
 
 toplam_sure <- as.numeric(difftime(Sys.time(), BASLANGIC, units = "secs"))
 log_yaz("sayilar.json: ", n_sayi, " anahtar; toplam süre ", round(toplam_sure, 1), " sn")
