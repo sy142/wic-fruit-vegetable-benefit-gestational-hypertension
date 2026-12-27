@@ -1,0 +1,162 @@
+{
+  "groups": {
+    "participants": "WIC participants",
+    "nonparticipants": "Nonparticipants",
+    "gap": "Gap (participants minus nonparticipants)",
+    "gap_short": "Gap"
+  },
+  "periods": {
+    "pre": "January 2016–March 2021",
+    "transition": "Transition period",
+    "late": "August 2022–December 2024",
+    "late_short": "Late period"
+  },
+  "outcomes": {
+    "gh": "Recorded gestational hypertension (including preeclampsia)",
+    "chronic": "Chronic hypertension",
+    "diabetes": "Gestational diabetes",
+    "male": "Male births",
+    "gh_without_chronic": "Gestational hypertension among women without chronic hypertension"
+  },
+  "characteristics": {
+    "age": {"title": "Age, years", "levels": ["<25", "25–34", "≥35"]},
+    "order": {"title": "Live-birth order", "levels": ["First birth", "Later birth", "Unknown"]},
+    "bmi": {"title": "Prepregnancy BMI, kg/m²", "levels": ["<25", "25–<30", "≥30", "Unknown"]},
+    "race": {
+      "title": "Race and ethnicity",
+      "levels": ["Non-Hispanic White", "Non-Hispanic Black", "Non-Hispanic American Indian or Alaska Native", "Non-Hispanic Asian", "Non-Hispanic Native Hawaiian or Other Pacific Islander", "Non-Hispanic, more than one race", "Hispanic", "Unknown"]
+    },
+    "education": {"title": "Education", "levels": ["No high school diploma", "High school diploma or GED", "Some college or more", "Unknown"]},
+    "care": {"title": "Start of prenatal care", "levels": ["Months 1–3", "Months 4–6", "Month 7 or later", "No prenatal care", "Unknown"]}
+  },
+  "models": {
+    "primary": "Primary model",
+    "adjusted": "Race, ethnicity, and education added",
+    "within_annual": "Within-state, annual",
+    "within_monthly": "Within-state, monthly",
+    "y2025": "Within-state, monthly, 2025"
+  },
+  "panels": {
+    "all": "All included states",
+    "bmi_fixed": "BMI distribution fixed within states",
+    "chronic": "Chronic hypertension as the outcome",
+    "payment_all_years": "Detailed payment item reported in all years",
+    "payment_not_all_years": "Detailed payment item not reported in at least one year",
+    "states_2025": "States of the 2025 model"
+  },
+  "panel_blocks": {
+    "change": "Change between 2016–2020 and 2023–2024",
+    "trend": "Deviation in 2023–2024 from the linear trend of 2016–2020"
+  },
+  "steps": {
+    "crude": "Crude",
+    "strata18": "Age, live-birth order, and BMI (18 strata, primary model)",
+    "regression18": "Age, live-birth order, and BMI (regression)",
+    "strata72": "Race and ethnicity added (72 strata)",
+    "regression_race": "Race and ethnicity added (regression)",
+    "regression_race_education": "Race and ethnicity and education added (regression)"
+  },
+  "sensitivity": {
+    "R0.primary": "Primary model",
+    "R1.no_slope.2016": "No slope term, data from 2016",
+    "R1.no_slope.2017": "No slope term, data from 2017",
+    "R1.no_slope.2018": "No slope term, data from 2018",
+    "R1.no_slope.2019": "No slope term, data from 2019",
+    "R1.no_slope_no_level.2016": "No slope or level term, data from 2016",
+    "R1.no_slope_no_level.2017": "No slope or level term, data from 2017",
+    "R1.no_slope_no_level.2018": "No slope or level term, data from 2018",
+    "R1.no_slope_no_level.2019": "No slope or level term, data from 2019",
+    "R1.slope.2017": "Slope term, data from 2017",
+    "R1.slope.2018": "Slope term, data from 2018",
+    "R1.slope.2019": "Slope term, data from 2019",
+    "R3.pandemic_slope": "Pandemic slope added",
+    "R3.pandemic_months_excluded": "March 2020–March 2021 excluded",
+    "R3.lag3": "Newey–West, 3 lags",
+    "R3.lag12": "Newey–West, 12 lags",
+    "R3.april2023_level": "Level from April 2023 added",
+    "R5.late_from_october2021": "Late period from October 2021",
+    "R5.late_from_january2023": "Late period from January 2023",
+    "R4.placebo2018": "Placebo start in January 2018",
+    "R4.placebo2019": "Placebo start in January 2019",
+    "P0.payment_detail_reported": "Births with the item",
+    "P0.payment_detail_not_reported": "Births without the item",
+    "S1.chronic": "Primary model",
+    "S1.chronic.no_slope": "No slope term",
+    "R2.log_ratio": "Log ratio of the two rates (×1000)",
+    "TS.inference.simcrit": "Critical value simulated for the model",
+    "TS.inference.block": "Block bootstrap, 6-month blocks",
+    "R3.uncorrected": "No correction for autocorrelation"
+  },
+  "sensitivity_groups": {
+    "R0": "Primary model",
+    "R1": "Preperiod",
+    "R3": "Pandemic, renewals, and standard errors",
+    "R5": "Start of the late period",
+    "R4": "Data before March 2020 only",
+    "P0": "Detailed payment item",
+    "S1": "Chronic hypertension as the outcome",
+    "R2": "Ratio scale",
+    "TS": "Interval of the primary estimate"
+  },
+  "sensitivity_group_of": {
+    "R3.uncorrected": "TS"
+  },
+  "axes": {
+    "rate": "Recorded gestational hypertension\nper 1000 births",
+    "gap": "Gap per 1000 births",
+    "benefit": "Benefit,\n$ per month",
+    "deviation": "Deviation from the prior trend per 1000 births (95% CI)",
+    "change_2019": "Within-state gap relative to 2019,\nper 1000 births",
+    "state_change": "Change in the within-state gap from 2016–2020 to 2023–2024, per 1000 births",
+    "acf": "Autocorrelation of residuals",
+    "lag": "Lag, months",
+    "residual": "Residual per 1000 births",
+    "observed": "Observed and trend,\nper 1000 births",
+    "seasonal": "Seasonal",
+    "remainder": "Remainder"
+  },
+  "figure_text": {
+    "fit": "Model fit",
+    "extension": "Prior trend, extended",
+    "transition": "Transition",
+    "births_key": "Births,\n2016–2024",
+    "observed": "Observed",
+    "trend": "Trend"
+  },
+  "design": {
+    "periods": {
+      "pre": ["Preperiod", "{pre} months"],
+      "transition": ["Transition period", "{transition} months,", "not in the model"],
+      "late": ["Late period", "{late} months"],
+      "y2025": ["2025", "{y2025} months"]
+    },
+    "level": "Level term from\nMarch 2020",
+    "no_amount": "No single national amount,\nApril–May 2021",
+    "pregnancy": "40-week pregnancy that\nended in August 2022",
+    "columns": {
+      "data": ["Data", "Medicaid-financed singleton births"],
+      "comparison": ["Comparison", ""],
+      "analysis": ["Analysis", ""]
+    },
+    "hypothesis": "Hypothesis",
+    "boxes": {
+      "natality": ["<b>Natality files, 2016–2024</b>", "{births} births in the primary model"],
+      "wonder": ["<b>CDC WONDER, 2016–2025</b>", "Counts by state, year, and month"],
+      "standardized": ["<b>Gap in standardized monthly rates</b>", "18 strata: age, live-birth order, and BMI"],
+      "groups": ["<p>WIC participants</p> and <n>nonparticipants</n>", "<g>Gap</g>: participants minus nonparticipants"],
+      "within": ["<b>Within-state gap</b>", "Crude rates in each state"],
+      "primary": ["<b>Primary model</b>", "Late period: mean deviation from the prior trend"],
+      "subgroups": ["<b>By obesity and by live-birth order</b>", "Difference between the deviations of two groups"],
+      "steps": ["<b>Standardization steps</b>", "Crude; race, ethnicity, and education added"],
+      "other": ["<b>Other outcomes and sensitivity analyses</b>", "Same model, other outcomes, months, or terms"],
+      "outside": ["<b>Women outside WIC, 2024</b>", "Number and percentage by characteristic"],
+      "states": ["<b>Within-state change</b>", "Annual change in {states} states and monthly series"],
+      "y2025": ["<b>2025</b>", "Mean deviation from the prior trend in {states_2025} states"]
+    },
+    "tests": {"primary": "H1", "subgroups": "H2, H4", "steps": "H3", "y2025": "H5"}
+  },
+  "terms": {
+    "B": "Mean deviation from the prior trend",
+    "theta": "Change in the within-state gap between 2016–2020 and 2023–2024"
+  }
+}
