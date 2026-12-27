@@ -135,7 +135,7 @@
     "pregnancy": "40-week pregnancy that\nended in August 2022",
     "columns": {
       "data": ["Data", "Medicaid-financed singleton births"],
-      "comparison": ["Comparison", ""],
+      "comparison": ["Comparison", "Gestational hypertension"],
       "analysis": ["Analysis", ""]
     },
     "hypothesis": "Hypothesis",
@@ -150,7 +150,7 @@
       "steps": ["<b>Standardization steps</b>", "Crude; race, ethnicity, and education added"],
       "other": ["<b>Other outcomes and sensitivity analyses</b>", "Same model, other outcomes, months, or terms"],
       "outside": ["<b>Women outside WIC, 2024</b>", "Number and percentage by characteristic"],
-      "states": ["<b>Within-state change</b>", "Annual change in {states} states and monthly series"],
+      "states": ["<b>Within-state change</b>", "{states} states by year and {states_month} states by month"],
       "y2025": ["<b>2025</b>", "Mean deviation from the prior trend in {states_2025} states"]
     },
     "tests": {"primary": "H1", "subgroups": "H2, H4", "steps": "H3", "y2025": "H5"}

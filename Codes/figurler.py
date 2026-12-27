@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import Rectangle
 
-from figur_stili import (BOYUT, CIZGI_TIPI, ETIKET, GENISLIK, ISARET, KALINLIK, KOK, NOKTA, VERI, eksen_bicimi, kalin, kaydet,
-                         panel_harfi, plt, santim, sayi, tema_kur)
+from figur_stili import (BOYUT, CIZGI_TIPI, ETIKET, GENISLIK, ISARET, KALINLIK, KOK, NOKTA, VERI, eksen_bicimi, figur_adlari, kalin,
+                         kaydet, panel_harfi, plt, santim, sayi, tema_kur)
 
 GECIS = (62.5, 78.5)
 METIN = ETIKET['figure_text']
@@ -131,7 +131,7 @@ def ok_ciz(ax, noktalar, r):
 
 def sema(ax, s, tema, yukseklik):
     r = tema['renk']
-    deger = {'births': sayi(s['P0.births']['value']), 'states': sayi(s['E1.states']['value']), 'states_2025': sayi(s['V1.states']['value'])}
+    deger = {'births': sayi(s['P0.births']['value']), 'states': sayi(s['E1.states']['value']), 'states_month': sayi(s['E2.states']['value']), 'states_2025': sayi(s['V1.states']['value'])}
     metin = {k: [x.format(**deger) for x in v] for k, v in TASARIM['boxes'].items()}
     sutun = {'data': (0.0, 5.15), 'comparison': (5.85, 5.32), 'analysis': (11.87, 6.13)}
     boy, ara = 0.9, 0.16
@@ -421,15 +421,16 @@ def figur_ayristirma(tema):
     return fig
 
 
-FIGURLER = {'Figure_1': figur_tasarim, 'Figure_2': figur_oranlar, 'Figure_3': figur_eyaletler, 'Figure_S1': figur_ayristirma, 'Figure_S2': figur_duyarlilik, 'Figure_S3': figur_tani}
+CIZIM = {'design': figur_tasarim, 'decomposition': figur_ayristirma, 'rates': figur_oranlar, 'states': figur_eyaletler, 'sensitivity': figur_duyarlilik, 'diagnostics': figur_tani}
+FIGURLER = {ad: (anahtar, CIZIM[anahtar]) for anahtar, ad in figur_adlari().items()}
 
 
 def main(istenen):
     tema = tema_kur()
-    for ad, ciz in FIGURLER.items():
+    for ad, (anahtar, ciz) in FIGURLER.items():
         if istenen and ad not in istenen:
             continue
-        if ad in ('Figure_1', 'Figure_3') and not (VERI / 'fig2b.csv').exists():
+        if anahtar in ('design', 'states') and not (VERI / 'fig2b.csv').exists():
             print(f'{ad} atlandı: eyalet verisi yok')
             continue
         yol, piksel, fontlar = kaydet(ciz(tema), ad)

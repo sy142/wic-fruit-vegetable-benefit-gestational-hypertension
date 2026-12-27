@@ -49,6 +49,15 @@ ISARET = {'participants': 'o', 'nonparticipants': 's', 'gap': 'o'}
 CIZGI_TIPI = {'participants': '-', 'nonparticipants': '-', 'uzanti': (0, (4.2, 2.2))}
 
 
+def figur_adlari():
+    metin = (KOK / 'Codes' / 'R' / '85_altyazilar.R').read_text(encoding='utf-8')
+    adlar = {}
+    for liste, kok in (('ANA_SEKIL', 'Figure_'), ('EK_SEKIL', 'Figure_S')):
+        ogeler = re.search(liste + r' <- c\(([^)]*)\)', metin).group(1)
+        adlar |= {anahtar: f'{kok}{i}' for i, anahtar in enumerate(re.findall(r'"(\w+)"', ogeler), 1)}
+    return adlar
+
+
 def tema_kur(tema=None):
     tema = tema or TEMA
     for yol in sorted(Path(tema['font_klasoru']).glob('*.ttf')):

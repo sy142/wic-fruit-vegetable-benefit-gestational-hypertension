@@ -8,7 +8,7 @@ import numpy as np
 from colorspacious import cspace_convert, deltaE
 from PIL import Image
 
-from figur_stili import CIKTI, KOK, NOKTA, TEMA
+from figur_stili import CIKTI, KOK, NOKTA, TEMA, figur_adlari
 
 GORUS = {'normal': None, 'deuteranopi': 'deuteranomaly', 'protanopi': 'protanomaly', 'tritanopi': 'tritanomaly'}
 CIFTLER = list(combinations(('participants', 'nonparticipants', 'gap'), 2))
@@ -57,7 +57,7 @@ def dosyalar(yaz):
         yaz(png.with_suffix('.pdf').name, 'üretici izi', 'yok', not re.search(rb'(?i)matplotlib|/Producer|/Creator|/CreationDate', b))
 
 
-def benzetim(ad='Figure_2'):
+def benzetim(ad):
     with Image.open(CIKTI / f'{ad}.png') as im:
         x = np.asarray(im.resize((im.width // 4, im.height // 4), Image.LANCZOS)) / 255
     parca = [gor(x, t) for t in ('deuteranomaly', 'protanomaly', 'tritanomaly')]
@@ -79,8 +79,8 @@ def main():
     print(f'{len(satirlar)} denetim, {len(sorun)} sorun')
     for s in satirlar if '--hepsi' in sys.argv else sorun:
         print(' | '.join(map(str, s)))
-    for ad in ('Figure_1', 'Figure_2'):
-        print(benzetim(ad).relative_to(KOK))
+    for anahtar in ('design', 'rates'):
+        print(benzetim(figur_adlari()[anahtar]).relative_to(KOK))
 
 
 if __name__ == '__main__':
