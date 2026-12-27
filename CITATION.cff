@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code or these outputs, please cite them as below."
+type: software
+title: "Recorded gestational hypertension and the 2021 increase in the WIC fruit and vegetable benefit: analysis code, analysis plan, and aggregated outputs"
+version: "1.0.0"
+date-released: "2026-12-27"
+license: MIT
+authors:
+  - family-names: "Sayan"
+    given-names: "Sena"
+    affiliation: "Prof. Dr. Cemil Taşcıoğlu City Hospital"
+  - family-names: "Yılmaz"
+    given-names: "Salim"
+    affiliation: "Acibadem Mehmet Ali Aydinlar University"
+    orcid: "https://orcid.org/0000-0003-2405-5084"
+  - family-names: "Günal"
+    given-names: "Ahmet Murat"
+    affiliation: "Haliç University"
+    orcid: "https://orcid.org/0000-0001-9109-1080"
+abstract: >-
+  R and Python code, analysis plan, and aggregated outputs (tables, figures, figure data, and the file of
+  reported numbers) of a comparative interrupted time series of recorded gestational hypertension among
+  Medicaid-financed singleton births in the United States, 2016–2024, with counts by state for 2016–2025.
+  WIC participants are compared with nonparticipants before and after the 2021 increase in the monthly
+  fruit and vegetable benefit for pregnant participants. The natality files and the CDC WONDER tables are
+  public and are not included.
+keywords:
+  - gestational hypertension
+  - WIC
+  - fruit and vegetable benefit
+  - food assistance
+  - Medicaid
+  - birth certificates
+  - interrupted time series
+  - United States
+  - reproducible analysis
