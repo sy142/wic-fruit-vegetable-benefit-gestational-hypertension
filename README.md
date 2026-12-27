@@ -1,6 +1,6 @@
 # Recorded gestational hypertension and the 2021 increase in the WIC fruit and vegetable benefit: analysis code, analysis plan, and aggregated outputs
 
-Version 1.0.0 (2026-12-27), archived on Zenodo at https://doi.org/10.5281/zenodo.25692108
+Version 1.1.0 (2026-12-27)
 
 Authors:
 
@@ -37,7 +37,7 @@ Codes/
   hucre_uret.py               step 1: reads the natality files once and writes aggregated cell counts
   analiz.R                    step 2: single entry point of all models, tables, and reported numbers
   R/                          modules called by analiz.R (see below)
-  figurler.py                 step 3: Figures 1–3 and S1–S3
+  figurler.py                 step 3: Figures 1–4, S1, and S2
   figur_stili.py              style of the figures (font, palette, sizes, number formatters)
   figur_denetim.py            step 4: figure checks (color vision, grayscale, resolution, fonts, metadata)
   etiketler.json              all labels of the figures
@@ -53,13 +53,13 @@ Denetim/
   wic_wonder_totals.csv       annual national totals from CDC WONDER
 Results/
   sayilar.json                every reported number, keyed by analysis code, as an unrounded value and as printed text
-  Tables/                     Table_1–Table_3: csv and structure file (_yapi.json: title, headings, footnotes, row types)
-  Supplementary/              Table_S1–Table_S18: csv and structure file
+  Tables/                     Table_1–Table_11: csv and structure file (_yapi.json: title, headings, footnotes, row types)
+  Supplementary/              Table_S1–Table_S10: csv and structure file
   tablolar_tumu.xlsx          all tables, one sheet per table
   paket_atiflari.txt          citations of the R packages
   sessionInfo.txt             R session information of the last run
 Figures/
-  Figure_1–Figure_3, Figure_S1–Figure_S3   PNG and TIFF (600 dpi) and PDF (vector, fonts embedded)
+  Figure_1–Figure_4, Figure_S1, Figure_S2   PNG and TIFF (600 dpi) and PDF (vector, fonts embedded)
   figur_altyazilari.md        captions
 R_Data ve Python Data/figur_verileri/      aggregated data read by figurler.py
 ```
@@ -87,7 +87,7 @@ Modules in `Codes/R/`:
 
 The first part of each key in `Results/sayilar.json` is the analysis code: `P0`–`P2` primary model, `D1` standardization steps, `E0`–`E3` states, `V1` 2025, `M1` live-birth order, `S1` other outcomes, `S2` obesity, `R0`–`R5` sensitivity analyses, `K1` nonparticipants, `TS` properties of the monthly series, `PN` dependence between states, `BR` month of the change, and `GC` precedence.
 
-Figure data: `fig1.csv` is read for Figure 2 and Figure S3, `fig2a.csv` and `fig2b.csv` for Figure 3, `decomposition.csv` for Figure S1, `duyarlilik.csv` for Figure S2, and `acf.csv` for Figure S3. Figure 1 shows the design of the study and is drawn from `Results/sayilar.json` and `Veri/wic_politika_fiyat.csv`.
+Figure data: `decomposition.csv` is read for Figure 2, `fig1.csv` for Figure 3 and Figure S2, `fig2a.csv` and `fig2b.csv` for Figure 4, `duyarlilik.csv` for Figure S1, and `acf.csv` for Figure S2. Figure 1 shows the design of the study and is drawn from `Results/sayilar.json` and `Veri/wic_politika_fiyat.csv`.
 
 File and variable names in the code are in Turkish. The most frequent words are: `hucre` cell, `sayilar` numbers, `tablolar` tables, `figurler` figures, `altyazilar` captions, `etiketler` labels, `denetim` check, `kapi` check against reference values, `duyarlilik` sensitivity, `eyalet` state, `yil` year, `ay` month, `bki` BMI, `kronik` chronic, `odeme` payment, `girdi` input, `veri` data, `turetilmis` derived.
 
@@ -97,10 +97,10 @@ All commands are run from the root of the package.
 
 1. `python3 Codes/hucre_uret.py` reads the natality files in `Girdi/CDC/`, checks their size and CRC, and writes aggregated counts to `R_Data ve Python Data/turetilmis/`.
 2. `Rscript Codes/analiz.R` fits all models and writes the tables, `Results/sayilar.json`, `Results/tablolar_tumu.xlsx`, the figure data, and the figure captions. Without the state tables in `Girdi/WONDER_Eyalet/`, the state and 2025 analyses are skipped.
-3. `python3 Codes/figurler.py` draws all figures. A single figure is drawn with, for example, `python3 Codes/figurler.py Figure_2`.
+3. `python3 Codes/figurler.py` draws all figures. A single figure is drawn with, for example, `python3 Codes/figurler.py Figure_3`.
 4. `python3 Codes/figur_denetim.py --hepsi` checks the figures.
 
-Figures 1–3 and S1–S3 can be redrawn from the files of this package without the natality files (step 3).
+Figures 1–4, S1, and S2 can be redrawn from the files of this package without the natality files (step 3).
 
 ## Environment
 
