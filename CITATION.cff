@@ -3,6 +3,7 @@ message: "If you use this code or these outputs, please cite them as below."
 type: software
 title: "Recorded gestational hypertension and the 2021 increase in the WIC fruit and vegetable benefit: analysis code, analysis plan, and aggregated outputs"
 version: "1.0.0"
+doi: 10.5281/zenodo.25692108
 date-released: "2026-12-27"
 license: MIT
 authors:
