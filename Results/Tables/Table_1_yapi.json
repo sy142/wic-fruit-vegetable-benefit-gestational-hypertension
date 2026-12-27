@@ -1,0 +1,27 @@
+{
+  "csv": "Results/Tables/Table_1.csv",
+  "sayfa": "Table 1",
+  "baslik": "Characteristics of WIC participants and nonparticipants among Medicaid-financed singleton births, by period.",
+  "ust_baslik": [
+    {
+      "metin": "",
+      "span": 1
+    },
+    {
+      "metin": "January 2016–March 2021",
+      "span": 2
+    },
+    {
+      "metin": "August 2022–December 2024",
+      "span": 2
+    }
+  ],
+  "alt_baslik": ["Characteristic", "Participants", "Nonparticipants", "Participants", "Nonparticipants"],
+  "genislikler": [4190, 1569, 1569, 1569, 1569],
+  "hiza": ["left", "center", "center", "center", "center"],
+  "satir_turleri": ["veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri"],
+  "girintiler": [0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0],
+  "dipnotlar": ["BMI, body mass index; GED, General Educational Development; –, not applicable; WIC, Special Supplemental Nutrition Program for Women, Infants, and Children. Births are all those with known WIC receipt. Percentages are among births with known information, which was missing for 0.1–3.0% of births by group and period for the characteristics with unknown values (Table S3). Other: non-Hispanic American Indian or Alaska Native, Asian, Native Hawaiian or Other Pacific Islander, or more than one race. The crude rate is pooled over the months of the period, among births with known gestational hypertension. The standardized rate is the mean of the monthly rates with the 2016–2019 distribution of age, live-birth order, and BMI, among the 11,104,980 births with these also known, which enter the primary model. Recorded gestational hypertension includes preeclampsia. The benefit is the national monthly amount for pregnant participants."],
+  "yatay": false,
+  "yazi_boyutu": 18
+}
