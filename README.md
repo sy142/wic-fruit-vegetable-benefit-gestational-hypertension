@@ -1,6 +1,6 @@
 # Recorded gestational hypertension and the 2021 increase in the WIC fruit and vegetable benefit: analysis code, analysis plan, and aggregated outputs
 
-Version 1.1.0 (2026-12-27)
+Version 1.1.0 (2026-12-27), archived on Zenodo at https://doi.org/10.5281/zenodo.25694734
 
 Authors:
 
