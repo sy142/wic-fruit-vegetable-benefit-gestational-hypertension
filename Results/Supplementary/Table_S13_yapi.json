@@ -1,0 +1,14 @@
+{
+  "csv": "Results/Supplementary/Table_S13.csv",
+  "sayfa": "Table S13",
+  "baslik": "Sensitivity of the deviation of the gap in recorded gestational hypertension from the prior trend.",
+  "ust_baslik": [],
+  "alt_baslik": ["Model", "Months in the preperiod", "Of these, from March 2020", "Months in the model", "B", "SE", "t", "95% CI", "p"],
+  "genislikler": [3145, 941, 1046, 889, 784, 680, 732, 1465, 784],
+  "hiza": ["left", "center", "center", "center", "center", "center", "center", "center", "center"],
+  "satir_turleri": ["veri", "bolum", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "bolum", "veri", "veri", "veri", "veri", "veri", "bolum", "veri", "veri", "bolum", "veri", "veri", "bolum", "veri", "veri", "bolum", "veri", "veri", "bolum", "veri", "bolum", "veri", "veri", "veri"],
+  "girintiler": [0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1],
+  "dipnotlar": ["CI, confidence interval; SE, standard error; –, the same as in the primary model. B is the mean deviation of the gap from the prior trend over the late period. SEs are Newey–West with 6 lags unless the row says otherwise. The t statistic has degrees of freedom equal to the months in the model minus its terms, 76 in the primary model and 35–86 in the other models. Without the slope term, the level from March 2020 makes March 2020–March 2021 the comparison period, so the four rows with no slope term do not depend on the first year of the data. Without the slope and that level, the comparison is with the mean of the preperiod. The last three rows keep the primary estimate and change only the values shown. The first takes the critical value from 199,999 simulations of the t statistic for the design of the model, because Newey–West intervals can be too narrow in a series of this length, and the second uses a circular block bootstrap of the t statistic with 6-month blocks and 9999 repetitions. In the placebo rows the preperiod ends before the placebo start. The detailed payment item was reported for 7,006,931 births in the months of the model and not reported for 4,098,049, and both rows use the weights of the primary model. Values are deviations of the gap per 1000 births, except on the ratio scale, where −55.9 corresponds to a ratio of the two rates 5.4% below its prior trend (95% CI, 4.1–6.8%)."],
+  "yatay": false,
+  "yazi_boyutu": 16
+}

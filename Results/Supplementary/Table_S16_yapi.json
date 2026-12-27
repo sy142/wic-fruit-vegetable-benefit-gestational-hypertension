@@ -1,0 +1,14 @@
+{
+  "csv": "Results/Supplementary/Table_S16.csv",
+  "sayfa": "Table S16",
+  "baslik": "Nonparticipants among Medicaid-financed singleton births with known WIC receipt.",
+  "ust_baslik": [],
+  "alt_baslik": ["", "Births", "Nonparticipants, n", "Nonparticipants, %", "Distribution, %"],
+  "genislikler": [3979, 1360, 1779, 1779, 1569],
+  "hiza": ["left", "center", "center", "center", "center"],
+  "satir_turleri": ["bolum", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "bolum", "veri", "veri", "veri", "bolum", "veri", "veri", "veri", "bolum", "veri", "veri", "veri", "veri", "bolum", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "bolum", "veri", "veri", "veri", "veri", "bolum", "veri", "veri", "veri", "veri", "veri", "bolum", "veri", "veri", "veri"],
+  "girintiler": [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1],
+  "dipnotlar": ["BMI, body mass index; GED, General Educational Development; –, not applicable; WIC, Special Supplemental Nutrition Program for Women, Infants, and Children. The distribution is that of nonparticipants with known information within each characteristic. WIC receipt was unknown for a further 16,937–20,555 births a year (16,973 in 2024), which are not counted here. State rows are births with known WIC receipt and known gestational hypertension in the 50 states and the District of Columbia. The percentage of nonparticipants was above 50% in 5 states, and the 10 states with the most nonparticipants had half of them all."],
+  "yatay": false,
+  "yazi_boyutu": 16
+}

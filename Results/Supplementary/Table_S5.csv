@@ -1,0 +1,19 @@
+"Age, years",Live-birth order,"Prepregnancy BMI, kg/m²","Births, 2016–2019",Weight
+<25,First birth,<25,"674,794",0.1118
+<25,First birth,25–<30,"313,601",0.0519
+<25,First birth,≥30,"318,268",0.0527
+<25,Later birth,<25,"447,376",0.0741
+<25,Later birth,25–<30,"262,084",0.0434
+<25,Later birth,≥30,"312,521",0.0518
+25–34,First birth,<25,"280,119",0.0464
+25–34,First birth,25–<30,"160,227",0.0265
+25–34,First birth,≥30,"186,405",0.0309
+25–34,Later birth,<25,"873,397",0.1447
+25–34,Later birth,25–<30,"657,195",0.1089
+25–34,Later birth,≥30,"854,068",0.1415
+≥35,First birth,<25,"33,984",0.0056
+≥35,First birth,25–<30,"22,076",0.0037
+≥35,First birth,≥30,"25,160",0.0042
+≥35,Later birth,<25,"193,997",0.0321
+≥35,Later birth,25–<30,"190,082",0.0315
+≥35,Later birth,≥30,"231,525",0.0384

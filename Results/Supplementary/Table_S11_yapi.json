@@ -1,0 +1,27 @@
+{
+  "csv": "Results/Supplementary/Table_S11.csv",
+  "sayfa": "Table S11",
+  "baslik": "Change in the gap in recorded gestational hypertension between 2016–2020 and 2023–2024 and its deviation from the 2016–2020 trend, nationally and within states, with chronic hypertension as a second outcome.",
+  "ust_baslik": [
+    {
+      "metin": "",
+      "span": 4
+    },
+    {
+      "metin": "Within-state estimate",
+      "span": 6
+    },
+    {
+      "metin": "",
+      "span": 1
+    }
+  ],
+  "alt_baslik": ["Panel", "States", "Births, %", "National crude estimate", "B", "SE", "t", "95% CI", "p", "p, wild cluster bootstrap", "Part from the distribution across states"],
+  "genislikler": [2266, 638, 687, 884, 638, 540, 638, 1375, 737, 933, 1130],
+  "hiza": ["left", "center", "center", "center", "center", "center", "center", "center", "center", "center", "center"],
+  "satir_turleri": ["bolum", "veri", "veri", "veri", "veri", "veri", "veri", "bolum", "veri", "veri"],
+  "girintiler": [0, 1, 1, 1, 1, 1, 1, 0, 1, 1],
+  "dipnotlar": ["BMI, body mass index; CI, confidence interval; SE, standard error; WIC, Special Supplemental Nutrition Program for Women, Infants, and Children. Values are per 1000 Medicaid-financed singleton births. The gap is participants minus nonparticipants, and all rates are crude. States are the 50 states and the District of Columbia. Births are those in the included states as a percentage of all births with the same information known, 2016–2024. The within-state estimate (B) uses fixed state weights, and the rest of the national estimate comes from the distribution of participants and nonparticipants across states. With the BMI distribution fixed, the national estimate has it fixed as well. The detailed payment item counts as reported in a year if it was missing for fewer than half of the singleton births. In the first block SEs are clustered by state. In the second block the linear trend of the annual gap is extended separately in each state, and nationally for the national estimate. The estimate is the weighted mean of the state values, and its SE comes from their variation between states. The t statistic has degrees of freedom equal to the number of states minus 1. States with a suppressed count in any year are not included."],
+  "yatay": false,
+  "yazi_boyutu": 16
+}

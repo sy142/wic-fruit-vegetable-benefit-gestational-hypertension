@@ -1,0 +1,31 @@
+{
+  "csv": "Results/Supplementary/Table_S9.csv",
+  "sayfa": "Table S9",
+  "baslik": "Deviation of the gap in recorded gestational hypertension from the prior trend at each step of the standardization.",
+  "ust_baslik": [
+    {
+      "metin": "",
+      "span": 1
+    },
+    {
+      "metin": "WIC participants",
+      "span": 1
+    },
+    {
+      "metin": "Nonparticipants",
+      "span": 1
+    },
+    {
+      "metin": "Gap",
+      "span": 5
+    }
+  ],
+  "alt_baslik": ["Standardized for", "B", "B", "B", "SE", "t", "95% CI", "p"],
+  "genislikler": [3562, 1308, 1308, 680, 627, 732, 1465, 784],
+  "hiza": ["left", "center", "center", "center", "center", "center", "center", "center"],
+  "satir_turleri": ["veri", "veri", "veri", "veri", "veri", "veri"],
+  "girintiler": [0, 0, 0, 0, 0, 0],
+  "dipnotlar": ["BMI, body mass index; CI, confidence interval; SE, standard error; WIC, Special Supplemental Nutrition Program for Women, Infants, and Children. B is the mean deviation from the prior trend per 1000 births. SEs are Newey–West with 6 lags, and the t statistic has 76 degrees of freedom. All rows use the same births and the same model form. In the regression rows, a logistic model for each month and group is averaged over the 2016–2019 distribution. Unknown values form a separate group for education (1.3% of births) and are grouped with other for race and ethnicity (0.6%). The CIs of the two groups are in the aggregated results deposited with the analysis code, under the keys that start with D1 and end in participants.ci95 or nonparticipants.ci95."],
+  "yatay": false,
+  "yazi_boyutu": 16
+}

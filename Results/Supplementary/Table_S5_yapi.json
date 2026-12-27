@@ -1,0 +1,14 @@
+{
+  "csv": "Results/Supplementary/Table_S5.csv",
+  "sayfa": "Table S5",
+  "baslik": "Fixed weights of the 18 strata.",
+  "ust_baslik": [],
+  "alt_baslik": ["Age, years", "Live-birth order", "Prepregnancy BMI, kg/m²", "Births, 2016–2019", "Weight"],
+  "genislikler": [1886, 2093, 2511, 2093, 1883],
+  "hiza": ["left", "center", "center", "center", "center"],
+  "satir_turleri": ["veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri"],
+  "girintiler": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "dipnotlar": ["BMI, body mass index. The weights are the combined distribution of participants and nonparticipants in 2016–2019 (6,036,879 births)."],
+  "yatay": false,
+  "yazi_boyutu": 18
+}

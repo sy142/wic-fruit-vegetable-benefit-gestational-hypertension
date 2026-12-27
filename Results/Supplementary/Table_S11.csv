@@ -1,0 +1,11 @@
+Panel,States,"Births, %",National crude estimate,Within-state estimate: B,Within-state estimate: SE,Within-state estimate: t,Within-state estimate: 95% CI,Within-state estimate: p,"Within-state estimate: p, wild cluster bootstrap",Part from the distribution across states
+Change between 2016–2020 and 2023–2024,"","","","","","","","","",""
+All included states,51,100.0,−5.14,−4.02,1.11,−3.62,−6.25 to −1.79,<0.001,<0.001,−1.13
+BMI distribution fixed within states,14,64.4,−6.37,−4.63,1.63,−2.83,−8.16 to −1.10,0.01,0.003,−1.74
+Detailed payment item reported in all years,33,44.9,−4.73,−3.43,1.10,−3.11,−5.67 to −1.18,0.004,0.005,−1.30
+Detailed payment item not reported in at least one year,18,55.1,−5.51,−4.50,1.81,−2.49,−8.32 to −0.68,0.02,0.006,−1.01
+States of the 2025 model,31,84.3,−5.52,−4.47,1.26,−3.54,−7.04 to −1.89,0.001,<0.001,−1.05
+Chronic hypertension as the outcome,49,99.7,−0.19,0.78,0.59,1.31,−0.41 to 1.97,0.20,0.22,−0.96
+Deviation in 2023–2024 from the linear trend of 2016–2020,"","","","","","","","","",""
+All included states,51,100.0,−6.03,−4.21,1.41,−2.99,−7.05 to −1.38,0.004,0.005,−1.82
+Chronic hypertension as the outcome,49,99.7,−2.63,−1.79,0.73,−2.47,−3.25 to −0.33,0.02,0.03,−0.84

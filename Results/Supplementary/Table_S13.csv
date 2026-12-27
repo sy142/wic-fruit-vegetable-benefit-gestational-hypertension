@@ -1,0 +1,38 @@
+Model,Months in the preperiod,"Of these, from March 2020",Months in the model,B,SE,t,95% CI,p
+Primary model,63,13,92,−4.48,0.52,−8.64,−5.51 to −3.45,<0.001
+Preperiod,"","","","","","","",""
+"No slope term, data from 2016",63,13,92,−4.60,0.25,−18.07,−5.11 to −4.09,<0.001
+"No slope term, data from 2017",51,13,80,−4.59,0.24,−18.75,−5.08 to −4.10,<0.001
+"No slope term, data from 2018",39,13,68,−4.61,0.24,−19.22,−5.09 to −4.13,<0.001
+"No slope term, data from 2019",27,13,56,−4.59,0.24,−19.45,−5.07 to −4.12,<0.001
+"No slope or level term, data from 2016",63,13,92,−4.42,0.24,−18.38,−4.90 to −3.94,<0.001
+"No slope or level term, data from 2017",51,13,80,−4.34,0.26,−16.78,−4.86 to −3.83,<0.001
+"No slope or level term, data from 2018",39,13,68,−4.56,0.23,−19.48,−5.03 to −4.09,<0.001
+"No slope or level term, data from 2019",27,13,56,−4.49,0.27,−16.91,−5.03 to −3.96,<0.001
+"Slope term, data from 2017",51,13,80,−5.04,0.85,−5.92,−6.74 to −3.34,<0.001
+"Slope term, data from 2018",39,13,68,−2.73,1.47,−1.86,−5.69 to 0.22,0.07
+"Slope term, data from 2019",27,13,56,0.69,1.85,0.37,−3.06 to 4.43,0.71
+"Pandemic, renewals, and standard errors","","","","","","","",""
+Pandemic slope added,63,13,92,−3.19,2.04,−1.56,−7.25 to 0.88,0.12
+March 2020–March 2021 excluded,50,0,79,−4.18,1.01,−4.14,−6.20 to −2.16,<0.001
+"Newey–West, 3 lags",63,13,92,−4.48,0.63,−7.07,−5.74 to −3.22,<0.001
+"Newey–West, 12 lags",63,13,92,−4.48,0.43,−10.30,−5.34 to −3.61,<0.001
+Level from April 2023 added,63,13,92,−3.91,0.79,−4.96,−5.48 to −2.34,<0.001
+Start of the late period,"","","","","","","",""
+Late period from October 2021,63,13,102,−3.84,0.48,−7.99,−4.79 to −2.89,<0.001
+Late period from January 2023,63,13,87,−4.72,0.59,−7.99,−5.90 to −3.54,<0.001
+Data before March 2020 only,"","","","","","","",""
+Placebo start in January 2018,24,0,50,2.41,0.76,3.16,0.86–3.95,0.003
+Placebo start in January 2019,36,0,50,0.20,0.52,0.39,−0.85 to 1.25,0.70
+Detailed payment item,"","","","","","","",""
+Births with the item,63,13,92,−1.95,1.03,−1.89,−4.01 to 0.10,0.06
+Births without the item,63,13,92,−8.68,1.46,−5.95,−11.58 to −5.78,<0.001
+Chronic hypertension as the outcome,"","","","","","","",""
+Primary model,63,13,92,−2.68,0.49,−5.43,−3.66 to −1.69,<0.001
+No slope term,63,13,92,−1.41,0.36,−3.92,−2.12 to −0.69,<0.001
+Ratio scale,"","","","","","","",""
+Log ratio of the two rates (×1000),63,13,92,−55.89,7.28,−7.67,−70.39 to −41.38,<0.001
+Interval of the primary estimate,"","","","","","","",""
+Critical value simulated for the model,–,–,–,–,–,–,−5.82 to −3.13,<0.001
+"Block bootstrap, 6-month blocks",–,–,–,–,–,–,−5.62 to −3.34,<0.001
+No correction for autocorrelation,–,–,–,–,0.78,−5.75,−6.03 to −2.93,<0.001

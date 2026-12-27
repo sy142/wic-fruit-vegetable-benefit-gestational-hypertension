@@ -1,0 +1,14 @@
+{
+  "csv": "Results/Supplementary/Table_S7.csv",
+  "sayfa": "Table S7",
+  "baslik": "All coefficients of the primary model.",
+  "ust_baslik": [],
+  "alt_baslik": ["Term", "B", "SE", "t", "95% CI", "p"],
+  "genislikler": [4609, 1046, 941, 941, 1988, 941],
+  "hiza": ["left", "center", "center", "center", "center", "center"],
+  "satir_turleri": ["veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri"],
+  "girintiler": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "dipnotlar": ["CI, confidence interval; SE, standard error. The outcome is the gap per 1000 births in 92 months. The column B gives the coefficients. SEs are Newey–West with 6 lags on the calendar scale, and the t statistic has 76 degrees of freedom. January is the reference month. Time is centered at February 2020 and, in the late period, at October 2023, so that the last coefficient is the mean deviation over the late period. The partial correlation between the late-period indicator and the gap, given the other terms, is −0.55."],
+  "yatay": false,
+  "yazi_boyutu": 18
+}

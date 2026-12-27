@@ -1,0 +1,17 @@
+Term,B,SE,t,95% CI,p
+Intercept,−3.880,0.957,−4.05,−5.786 to −1.974,<0.001
+"Slope in the preperiod, per month (β)",−0.003,0.014,−0.25,−0.031 to 0.024,0.80
+Month: February,1.192,1.142,1.04,−1.082 to 3.466,0.30
+Month: March,0.006,0.932,0.01,−1.851 to 1.862,>0.99
+Month: April,−0.092,1.016,−0.09,−2.114 to 1.931,0.93
+Month: May,0.792,1.014,0.78,−1.228 to 2.812,0.44
+Month: June,1.121,0.967,1.16,−0.804 to 3.046,0.25
+Month: July,0.479,0.967,0.50,−1.446 to 2.405,0.62
+Month: August,2.194,0.956,2.30,0.291–4.097,0.02
+Month: September,1.852,1.099,1.69,−0.336 to 4.041,0.10
+Month: October,0.737,0.920,0.80,−1.095 to 2.569,0.43
+Month: November,1.532,0.922,1.66,−0.305 to 3.368,0.10
+Month: December,1.038,1.157,0.90,−1.267 to 3.342,0.37
+Level from March 2020 (γ),0.339,0.595,0.57,−0.847 to 1.524,0.57
+"Change of slope in the late period, per month (λ)",−0.117,0.026,−4.44,−0.169 to −0.064,<0.001
+"Mean deviation from the prior trend, B (H1)",−4.477,0.518,−8.64,−5.509 to −3.445,<0.001

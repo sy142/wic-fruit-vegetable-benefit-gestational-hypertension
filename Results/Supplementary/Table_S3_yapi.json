@@ -1,0 +1,27 @@
+{
+  "csv": "Results/Supplementary/Table_S3.csv",
+  "sayfa": "Table S3",
+  "baslik": "Variables, their positions in the public-use natality files, and births with unknown values.",
+  "ust_baslik": [
+    {
+      "metin": "",
+      "span": 3
+    },
+    {
+      "metin": "Unknown, %, participants",
+      "span": 2
+    },
+    {
+      "metin": "Unknown, %, nonparticipants",
+      "span": 2
+    }
+  ],
+  "alt_baslik": ["Variable", "Position; reporting flag", "Categories used", "Preperiod", "Late period", "Preperiod", "Late period"],
+  "genislikler": [1887, 1465, 3244, 941, 994, 941, 994],
+  "hiza": ["left", "left", "left", "center", "center", "center", "center"],
+  "satir_turleri": ["veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri", "veri"],
+  "girintiler": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "dipnotlar": ["BMI, body mass index; GED, General Educational Development; –, not applicable; WIC, Special Supplemental Nutrition Program for Women, Infants, and Children. Positions are the same in all annual files, 2016–2024. A value is used only if its reporting flag shows that the item was reported. Percentages are among Medicaid-financed singleton births with known WIC receipt. The preperiod is January 2016–March 2021 and the late period is August 2022–December 2024. Eclampsia is a separate item (position 317) and is not used."],
+  "yatay": false,
+  "yazi_boyutu": 16
+}
