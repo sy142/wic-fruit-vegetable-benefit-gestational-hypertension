@@ -1,0 +1,14 @@
+{
+  "csv": "Results/Tables/Table_9.csv",
+  "sayfa": "Table 9",
+  "baslik": "Month of the change when it is not taken from the policy.",
+  "ust_baslik": [],
+  "alt_baslik": ["Test", "Terms or lags", "Statistic", "p"],
+  "genislikler": [3351, 3453, 2930, 732],
+  "hiza": ["left", "center", "center", "center"],
+  "satir_turleri": ["bolum", "veri", "veri", "bolum", "veri", "veri", "veri", "veri", "bolum", "veri", "veri", "veri", "veri", "bolum", "veri", "veri", "veri", "veri"],
+  "girintiler": [0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1],
+  "dipnotlar": ["BIC, Bayesian information criterion; –, not applicable. The series is the gap per 1000 births, participants minus nonparticipants. The first test uses Newey–West standard errors, and its p value is simulated for the design of the model. The Chow test ignores autocorrelation and is shown for comparison. In the next two blocks the model has an intercept, a trend, and calendar months, and March 2020 is not searched where the model already has a level from that month. Their p values (9999 repetitions) and the intervals for the month (99,999 repetitions) come from a circular block bootstrap with 6-month blocks. The interval runs from the 2.5th to the 97.5th percentile of the best-fitting months in the resampled series. In the last block all combinations of months were compared, with at least 14 months between changes. A lower BIC means a better fit for the number of terms."],
+  "yatay": false,
+  "yazi_boyutu": 16
+}

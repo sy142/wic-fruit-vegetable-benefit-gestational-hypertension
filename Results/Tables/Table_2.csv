@@ -1,33 +1,32 @@
-Series,Preperiod mean,Late-period mean,B,SE,t,95% CI,p
-"Primary model (92 months; 11,104,980 births)","","","","","","",""
-WIC participants,68.2,86.9,−7.47,1.21,−6.18,−9.87 to −5.06,<0.001
-Nonparticipants,71.1,94.1,−2.99,1.15,−2.61,−5.28 to −0.70,0.01
-Gap (H1),−2.9,−7.2,−4.48,0.52,−8.64,−5.51 to −3.45,<0.001
-"Gap, August 2022",–,–,−2.84,0.43,−6.61,−3.69 to −1.98,<0.001
-"Gap, December 2024",–,–,−6.11,0.79,−7.74,−7.69 to −4.54,<0.001
-"Race, ethnicity, and education added (92 months; 11,104,980 births)","","","","","","",""
-WIC participants,68.7,89.7,−5.59,1.24,−4.51,−8.05 to −3.12,<0.001
-Nonparticipants,70.2,93.9,−2.57,1.08,−2.38,−4.73 to −0.42,0.02
-Gap,−1.5,−4.2,−3.01,0.56,−5.40,−4.13 to −1.90,<0.001
-"Gap, August 2022",–,–,−1.61,0.46,−3.49,−2.54 to −0.69,<0.001
-"Gap, December 2024",–,–,−4.41,0.83,−5.32,−6.07 to −2.76,<0.001
-"Within-state, annual (51 states; 13,308,512 births)","","","","","","",""
-WIC participants,70.0,95.5,25.51,2.20,11.58,21.08–29.93,<0.001
-Nonparticipants,66.8,96.3,29.52,1.98,14.94,25.55–33.49,<0.001
-Gap,3.2,−0.8,−4.02,1.11,−3.62,−6.25 to −1.79,<0.001
-"National crude gap, same states",2.4,−2.8,−5.14,–,–,–,–
-"Within-state, monthly (92 months; 33 states; 10,442,218 births)","","","","","","",""
-WIC participants,70.8,94.1,−7.40,1.24,−5.95,−9.88 to −4.92,<0.001
-Nonparticipants,67.8,95.0,−3.46,1.06,−3.26,−5.57 to −1.34,0.002
-Gap,3.0,−0.9,−3.94,0.56,−6.98,−5.07 to −2.82,<0.001
-"Gap, August 2022",–,–,−2.85,0.52,−5.50,−3.89 to −1.82,<0.001
-"Gap, December 2024",–,–,−5.03,0.88,−5.70,−6.79 to −3.27,<0.001
-"National crude gap, same states",2.0,−2.9,−5.26,0.51,−10.22,−6.29 to −4.24,<0.001
-"Within-state, monthly, 2025 (75 months; 31 states; 7,848,414 births)","","","","","","",""
-WIC participants,71.4,103.7,−10.10,1.27,−7.96,−12.65 to −7.56,<0.001
-Nonparticipants,68.5,106.0,−5.39,1.23,−4.39,−7.85 to −2.93,<0.001
-Gap (H5),2.9,−2.4,−4.71,0.82,−5.76,−6.35 to −3.07,<0.001
-"National crude gap, same states",1.8,−4.2,−6.04,0.73,−8.25,−7.50 to −4.57,<0.001
-"Gap, no slope term",–,–,−5.49,0.39,−14.13,−6.26 to −4.71,<0.001
-"Gap, no slope term and no March 2020 level",–,–,−5.26,0.35,−14.97,−5.97 to −4.56,<0.001
-"Gap, annual model, 2025 compared with 2016–2020",2.9,−2.4,−5.25,1.87,−2.81,−9.08 to −1.43,0.009
+Test,Terms or lags,Statistic,p
+"Calendar-month terms, tested jointly (null hypothesis: all 11 terms are zero)","","",""
+WIC participants,"11 month terms, 92 months",F = 13.73,0.002
+Nonparticipants,"11 month terms, 92 months",F = 11.16,0.004
+Gap,"11 month terms, 92 months",F = 3.62,0.18
+Variation explained by the month terms; range of the month terms,"","",""
+WIC participants,"11 month terms, 92 months",58%; 4.79,–
+Nonparticipants,"11 month terms, 92 months",62%; 6.74,–
+Gap,"11 month terms, 92 months",19%; 2.29,–
+"Month pattern of the gap in the late period, tested jointly (null hypothesis: same pattern as in the other months)","","",""
+Gap,11 month terms × late period,F = 3.63,0.48
+Deviation of the gap from the prior trend with other month terms (null hypothesis: no deviation),"","",""
+Separate month pattern in the late period,11 month terms × late period,"B = −4.56 (SE 0.49), t(65) = −9.37",<0.001
+No month pattern,No month terms,"B = −4.50 (SE 0.67), t(87) = −6.72",<0.001
+"Gap, preperiod (63 months), with the terms of the primary model (null hypotheses: unit root for ADF, stationarity for KPSS)","","",""
+ADF,0 lags (BIC),−8.02,<0.001
+ADF,4 lags,−3.32,0.10
+KPSS,6 lags,0.073,0.39
+"Gap, 108 months, with the level and slope terms of the transition and late periods (null hypotheses: unit root for ADF, stationarity for KPSS)","","",""
+ADF,3 lags (BIC),−7.28,<0.001
+ADF,4 lags,−5.50,0.008
+KPSS,6 lags,0.032,0.71
+"Gap, 108 months, without these terms (null hypotheses: unit root for ADF, stationarity for KPSS)","","",""
+ADF,0 lags (BIC),−7.48,<0.001
+KPSS,6 lags,0.327,<0.001
+"Gap, 108 months, with one change placed by the data (null hypothesis: unit root and no change)","","",""
+Zivot–Andrews,"Level and slope, May 2017–July 2023; 0 lags (BIC)","−10.48, July 2021",<0.001
+"Within-state monthly gap (33 states), preperiod (null hypotheses: unit root for ADF, stationarity for KPSS)","","",""
+ADF,0 lags (BIC),−7.04,<0.001
+KPSS,6 lags,0.074,0.39
+"Stability of the prior trend, preperiod (null hypothesis: no change in level or slope)","","",""
+Largest F over all months searched,"Level and slope, October 2016–May 2020","F = 2.22, January 2018",0.49

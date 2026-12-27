@@ -1,0 +1,15 @@
+Test,Terms or lags,Statistic,p
+"Dependence between states, annual panel (null hypothesis: states are independent)","","",""
+Rate among WIC participants,"51 states, 9 years",CD = 93.21,<0.001
+Rate among nonparticipants,"51 states, 9 years",CD = 93.87,<0.001
+Within-state gap,"51 states, 9 years",CD = 8.23,<0.001
+Residuals of the within-state model,"51 states, 9 years",CD = 0.15,0.88
+"Change in the within-state gap, annual panel (null hypothesis: no change)","","",""
+Each year as one observation,"51 states, 9 years","B = −4.02 (SE 0.56), t(5) = −7.22",<0.001
+Clustering by state and year,"51 states, 9 years","B = −4.02 (SE 1.10), t(8) = −3.66",0.006
+"Dependence between states, monthly gaps (null hypothesis: states are independent)","","",""
+Within-state gap,"33 states, 108 months",CD = 4.40,<0.001
+Residuals of the primary model in each state,"33 states, 92 months",CD = −0.24,0.81
+"Unit root in the monthly within-state gaps, preperiod (null hypothesis: unit root in every state)","","",""
+CIPS,1 lag,−4.60,<0.01
+CIPS,3 lags,−2.95,<0.01

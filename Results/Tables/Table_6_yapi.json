@@ -1,0 +1,14 @@
+{
+  "csv": "Results/Tables/Table_6.csv",
+  "sayfa": "Table 6",
+  "baslik": "Dependence between states and panel unit root test.",
+  "ust_baslik": [],
+  "alt_baslik": ["Test", "Terms or lags", "Statistic", "p"],
+  "genislikler": [3351, 3453, 2930, 732],
+  "hiza": ["left", "center", "center", "center"],
+  "satir_turleri": ["bolum", "veri", "veri", "veri", "veri", "bolum", "veri", "veri", "bolum", "veri", "veri", "bolum", "veri", "veri"],
+  "girintiler": [0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1],
+  "dipnotlar": ["CD, cross-sectional dependence test; CIPS, cross-sectionally augmented panel unit root test; SE, standard error; WIC, Special Supplemental Nutrition Program for Women, Infants, and Children. B is the change per 1000 births from 2016–2020 to 2023–2024. The CIPS test allows for a common factor, that is, a shock shared by all states. It includes the terms of the primary model for the preperiod, and its p values come from 4999 simulations with the same terms and a common factor. States are the 50 states and the District of Columbia."],
+  "yatay": false,
+  "yazi_boyutu": 16
+}

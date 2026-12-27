@@ -1,0 +1,7 @@
+Standardized for,WIC participants: B,Nonparticipants: B,Gap: B,Gap: SE,Gap: t,Gap: 95% CI,Gap: p
+Crude,−9.20,−3.14,−6.06,0.45,−13.46,−6.96 to −5.17,<0.001
+"Age, live-birth order, and BMI (18 strata, primary model)",−7.47,−2.99,−4.48,0.52,−8.64,−5.51 to −3.45,<0.001
+"Age, live-birth order, and BMI (regression)",−7.45,−2.90,−4.55,0.51,−8.86,−5.57 to −3.52,<0.001
+Race and ethnicity added (72 strata),−5.54,−2.54,−3.00,0.54,−5.52,−4.08 to −1.92,<0.001
+Race and ethnicity added (regression),−5.73,−2.52,−3.21,0.55,−5.84,−4.30 to −2.11,<0.001
+Race and ethnicity and education added (regression),−5.59,−2.57,−3.01,0.56,−5.40,−4.13 to −1.90,<0.001
